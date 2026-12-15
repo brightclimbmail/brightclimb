@@ -57,8 +57,8 @@ Values verified against GitHub's docs: https://docs.github.com/en/pages/configur
 ```
 BOOKING_URL   Google Calendar appointment page (included with Google Workspace) or Calendly link
 FORM_ENDPOINT Formspree form URL (free plan, 50 submissions/month): https://formspree.io
-EMAIL         the address leads should go to
+EMAIL         set to connect@brightclimb.com (change if leads should go elsewhere)
 PHONE         call/text number shown on the site
 ```
 
-Until these are filled: "Book a call" scrolls to the contact form, and the form says it isn't connected yet.
+Until BOOKING_URL and FORM_ENDPOINT are filled: "Book a call" scrolls to the contact form, and the form opens the visitor's email app with their message addressed to connect@brightclimb.com.
