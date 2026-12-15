@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bright Climb</title>
+<meta name="claude:search" content="Marketing website for Bright Climb, a small agency that builds websites, Google visibility and missed-call text-back systems for local businesses. Visitors read the packages and prices, then book a call or send a contact form. Bold sunrise-yellow poster style with an illustrated mountain trail whose flags mark each service.">
+<meta name="description" content="Websites, Google visibility and lead follow-up for local businesses. Clear packages, fast launch, and a real person to call. Book a free 15-minute call.">
+<link rel="canonical" href="https://brightclimb.com/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Bright Climb: more calls for local businesses">
+<meta property="og:description" content="Websites, Google visibility and lead follow-up for local businesses. Book a free 15-minute call.">
+<meta property="og:url" content="https://brightclimb.com/">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#FFC83D">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"Bright Climb","url":"https://brightclimb.com/","description":"Websites, Google Business Profile, reviews and missed-call text-back for local businesses.","areaServed":"New England"}
+</script>
+<style>
+:root{color-scheme:light dark;
+--sun:light-dark(#FFC83D,#1C1608);
+--paper:light-dark(#FFF7E3,#121008);
+--ink:light-dark(#15130F,#FFF1D0);
+--soft:light-dark(#4A4136,#D8C9A6);
+--hot:#FF5A1F;
+--far:light-dark(#F4A72E,#3A2C10);
+--rock:light-dark(#15130F,#0A0905);
+--rock2:light-dark(#3A332A,#2A2418);
+--snow:light-dark(#FFF7E3,#E9DDBF);
+--card:light-dark(#FFFFFF,#1F1A10);
+--line:light-dark(#15130F,#FFF1D0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--paper);color:var(--ink);font:19px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+img,svg{max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:Archivo,"Arial Black",sans-serif;font-stretch:115%;font-weight:850;line-height:1.02;margin:0;letter-spacing:-.01em}
+h1{font-size:clamp(46px,7.6vw,108px)}
+h2{font-size:clamp(38px,5.6vw,76px)}
+h3{font-size:clamp(26px,2.6vw,34px)}
+p{margin:0}
+.band{padding-block:clamp(56px,8vw,120px);padding-inline:max(5vw,18px)}
+.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:14px 28px;border-radius:999px;font:800 20px/1 Archivo,sans-serif;font-stretch:110%;text-decoration:none;border:3px solid var(--ink);background:var(--ink);color:var(--sun);cursor:pointer;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.hot{background:var(--hot);border-color:var(--hot);color:#15130F}
+:focus-visible{outline:4px solid var(--hot);outline-offset:3px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:var(--sun);border-bottom:3px solid var(--ink)}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,18px);max-width:none}
+.logo{display:flex;align-items:center;gap:10px;font:850 26px/1 Archivo,sans-serif;font-stretch:120%;text-decoration:none;margin-right:auto}
+.logo svg{width:40px;height:40px}
+nav .links{display:flex;gap:22px;font-weight:700;font-size:18px}
+nav .links a{text-decoration:none}
+nav .links a:hover{text-decoration:underline;text-decoration-thickness:3px}
+nav .btn{min-height:48px;padding:10px 20px;font-size:18px}
+@media(max-width:860px){nav .links{display:none}}
+@media(max-width:420px){.logo span{display:none}}
+
+/* hero */
+.hero{background:var(--sun);padding-top:clamp(36px,5vw,72px);padding-bottom:0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
+.hero .copy{padding-bottom:clamp(40px,6vw,96px)}
+.hero p.lead{font-size:clamp(21px,2vw,26px);max-width:30ch;margin:28px 0 34px;color:var(--ink)}
+.hero .cta{display:flex;flex-wrap:wrap;gap:14px}
+.hero .note{margin-top:22px;font-size:17px;color:var(--soft)}
+.hero svg{display:block;width:100%;height:auto}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero .copy{padding-bottom:8px}}
+
+/* problem strip */
+.strip{background:var(--ink);color:var(--sun);padding-block:clamp(40px,5vw,72px);padding-inline:max(5vw,18px)}
+.strip .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,48px)}
+.strip b{display:block;font:850 clamp(26px,2.8vw,38px)/1.05 Archivo,sans-serif;font-stretch:115%;margin-bottom:10px}
+.strip p{color:light-dark(#FFE7A8,#D8C9A6);font-size:18px}
+@media(max-width:760px){.strip .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* packages */
+.packs h2{max-width:16ch}
+.packs .intro{font-size:22px;max-width:46ch;margin:20px 0 48px;color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}}
+.pack{background:var(--card);border:3px solid var(--line);border-radius:28px;padding:clamp(24px,3vw,40px);display:flex;flex-direction:column;gap:14px}
+.pack .top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.pack .flag{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:16px;color:var(--soft)}
+.pack .flag i{width:18px;height:14px;background:var(--hot);clip-path:polygon(0 0,100% 50%,0 100%)}
+.price{font:850 clamp(36px,4vw,54px)/1 Archivo,sans-serif;font-stretch:110%}
+.price small{font-size:20px;font-weight:700;color:var(--soft)}
+.pack ul{margin:6px 0 0;padding-left:22px;display:grid;gap:6px;font-size:18px}
+.pack .for{font-size:18px;color:var(--soft)}
+.pack.star{background:var(--hot);border-color:var(--hot);color:#15130F}
+.pack.star .flag,.pack.star .price small,.pack.star .for{color:#15130F}
+.pack.star .flag i{background:#15130F}
+.extra{margin-top:22px;display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between;border:3px dashed var(--line);border-radius:28px;padding:24px clamp(24px,3vw,40px);font-size:19px}
+.extra b{font-size:24px;font-stretch:110%}
+
+/* bundle */
+.bundle{background:var(--hot);color:#15130F}
+.bundle .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.bundle .big{font:850 clamp(64px,10vw,150px)/.9 Archivo,sans-serif;font-stretch:115%}
+.bundle .big small{display:block;font-size:clamp(22px,2vw,28px);font-weight:700;margin-top:14px;line-height:1.3}
+.bundle p{font-size:21px;margin:20px 0 28px;max-width:40ch}
+.bundle .btn{background:#15130F;border-color:#15130F;color:#FFC83D}
+@media(max-width:860px){.bundle .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* steps */
+.steps .row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:48px;border-top:3px solid var(--line)}
+.step{padding:26px 22px 8px 0;position:relative}
+.step:before{content:"";position:absolute;top:-12px;left:0;width:21px;height:21px;border-radius:50%;background:var(--hot);border:3px solid var(--line)}
+.step .n{font:850 22px/1 Archivo,sans-serif;color:var(--soft);margin:8px 0 10px}
+.step h3{font-size:clamp(24px,2.2vw,30px);margin-bottom:10px}
+.step p{font-size:18px;color:var(--soft)}
+@media(max-width:860px){.steps .row{grid-template-columns:minmax(0,1fr);border-top:0;border-left:3px solid var(--line);margin-left:10px}.step{padding:4px 0 30px 30px}.step:before{top:6px;left:-13px}}
+
+/* why */
+.why{background:var(--ink);color:var(--sun)}
+.why .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(28px,5vw,80px)}
+.why ul{list-style:none;margin:0;padding:0;display:grid;gap:26px}
+.why li b{display:block;font:850 clamp(24px,2.4vw,32px)/1.1 Archivo,sans-serif;font-stretch:112%;margin-bottom:6px}
+.why li span{color:light-dark(#FFE7A8,#D8C9A6);font-size:18px}
+@media(max-width:860px){.why .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* faq */
+.faq .list{margin-top:36px;border-top:3px solid var(--line)}
+details{border-bottom:3px solid var(--line)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;padding:24px 0;font:800 clamp(21px,2vw,27px)/1.2 Archivo,sans-serif;font-stretch:108%}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font-size:34px;line-height:.8;color:var(--hot)}
+details[open] summary:after{content:"−"}
+details p{padding:0 0 24px;max-width:62ch;color:var(--soft)}
+
+/* contact */
+.contact{background:var(--sun)}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px)}
+.contact .side p{font-size:21px;margin:20px 0 30px;max-width:30ch}
+.contact .direct{display:grid;gap:10px;font-size:20px;font-weight:700;margin-top:26px}
+.contact .direct a{text-decoration-thickness:2px}
+form{background:var(--card);border:3px solid var(--line);border-radius:28px;padding:clamp(22px,3vw,40px);display:grid;gap:18px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+@media(max-width:560px){.two{grid-template-columns:minmax(0,1fr)}}
+label{display:grid;gap:6px;font-weight:700;font-size:17px}
+input,textarea,select{font:18px/1.4 Archivo,sans-serif;color:var(--ink);background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:13px 14px;min-height:52px;width:100%}
+textarea{min-height:120px;resize:vertical}
+fieldset{border:0;margin:0;padding:0}
+legend{font-weight:700;font-size:17px;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips label{display:inline-flex;align-items:center;gap:8px;font-weight:600;border:2px solid var(--line);border-radius:999px;padding:8px 16px;min-height:46px;cursor:pointer}
+.chips input{width:20px;height:20px;min-height:0;accent-color:var(--hot)}
+.chips label:has(input:checked){background:var(--ink);color:var(--sun)}
+.hp{position:absolute;left:-9999px}
+#status{font-weight:700;font-size:18px}
+#status.ok{color:light-dark(#0b6b3a,#7be3a6)}
+#status.err{color:light-dark(#b3261e,#ff9c8a)}
+
+footer{background:var(--ink);color:var(--sun);padding:40px max(5vw,18px)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between;align-items:center;font-size:17px}
+footer .logo{margin:0;font-size:22px}
+
+/* phone call bar */
+.mbar{display:none}
+@media(max-width:640px){
+ .mbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:sticky;bottom:0;z-index:10;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:var(--ink)}
+ .mbar .btn{min-height:50px;font-size:18px;padding:10px}
+ .mbar .btn.ghost{color:var(--sun);border-color:var(--sun)}
+}
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Bright Climb home">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="40" cy="24" r="12" fill="#FF5A1F"/><path d="M4 58 L28 16 L52 58Z" fill="currentColor"/></svg>
+      <span>Bright Climb</span>
+    </a>
+    <div class="links">
+      <a href="#packages">Packages</a>
+      <a href="#how">How it works</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a class="btn book" href="#contact">Book a call</a>
+  </div>
+</nav>
+
+<header class="band hero" id="top">
+  <div class="wrap">
+    <div class="copy">
+      <h1>More calls for your local business.</h1>
+      <p class="lead">A fast website, a stronger Google listing and instant text-back for missed calls. Set up for you, then looked after every month.</p>
+      <div class="cta">
+        <a class="btn book" href="#contact">Book a free 15-min call</a>
+        <a class="btn ghost" href="#packages">See packages</a>
+      </div>
+      <p class="note">Clear prices. Month-to-month care. You own your site.</p>
+    </div>
+    <svg viewBox="0 0 600 540" role="img" aria-label="A mountain trail with four flags: Launch, Get found, Never miss a lead, Care plan at the summit">
+      <circle cx="420" cy="200" r="150" fill="var(--hot)"/>
+      <circle cx="420" cy="200" r="190" fill="none" stroke="var(--hot)" stroke-width="3" opacity=".35"/>
+      <path d="M0 410 C60 360 90 330 130 300 C170 330 190 350 220 360 C260 300 290 270 330 240 C380 290 410 320 450 330 C490 290 520 270 560 260 C580 275 590 285 600 290 L600 540 L0 540Z" fill="var(--far)"/>
+      <path d="M10 540 C110 430 200 300 300 96 C360 230 450 400 600 520 L600 540Z" fill="var(--rock)"/>
+      <path d="M300 96 C360 230 450 400 600 520 L600 540 L360 540 C340 400 322 240 300 96Z" fill="var(--rock2)"/>
+      <path d="M300 96 C314 126 328 156 342 184 L326 176 L310 192 L292 174 L270 186 C282 158 291 128 300 96Z" fill="var(--snow)"/>
+      <path d="M150 530 L430 470 L210 410 L380 345 L250 285 L330 225 L300 120" fill="none" stroke="var(--sun)" stroke-width="5" stroke-dasharray="2 14" stroke-linecap="round"/>
+      <g font-family="Archivo, Arial, sans-serif" font-weight="800" font-size="19">
+        <g transform="translate(430 470)"><line x1="0" y1="0" x2="0" y2="-46" stroke="var(--snow)" stroke-width="4"/><path d="M2 -46 L30 -36 L2 -26Z" fill="var(--hot)"/>
+          <rect x="18" y="-22" width="86" height="34" rx="17" fill="var(--snow)"/><text x="61" y="1" text-anchor="middle" fill="#15130F">Launch</text></g>
+        <g transform="translate(210 410)"><line x1="0" y1="0" x2="0" y2="-46" stroke="var(--snow)" stroke-width="4"/><path d="M2 -46 L30 -36 L2 -26Z" fill="var(--hot)"/>
+          <rect x="-132" y="-22" width="120" height="34" rx="17" fill="var(--snow)"/><text x="-72" y="1" text-anchor="middle" fill="#15130F">Get found</text></g>
+        <g transform="translate(380 345)"><line x1="0" y1="0" x2="0" y2="-46" stroke="var(--snow)" stroke-width="4"/><path d="M2 -46 L30 -36 L2 -26Z" fill="var(--hot)"/>
+          <rect x="18" y="-22" width="190" height="34" rx="17" fill="var(--snow)"/><text x="113" y="1" text-anchor="middle" fill="#15130F">Never miss a lead</text></g>
+        <g transform="translate(300 120)"><line x1="0" y1="0" x2="0" y2="-58" stroke="var(--snow)" stroke-width="4"/><path d="M2 -58 L36 -46 L2 -34Z" fill="var(--sun)"/>
+          <rect x="42" y="-64" width="118" height="34" rx="17" fill="var(--ink)"/><text x="101" y="-41" text-anchor="middle" fill="var(--sun)">Care plan</text></g>
+      </g>
+    </svg>
+  </div>
+</header>
+
+<section class="strip" aria-label="What we fix">
+  <div class="wrap">
+    <div><b>Customers can't find you.</b><p>If you're not near the top of Google Maps, the call goes to the next name on the list.</p></div>
+    <div><b>Your site isn't helping.</b><p>Slow, dated or missing sites lose the visitor before they ever pick up the phone.</p></div>
+    <div><b>Missed calls go cold.</b><p>When you're on a job and can't answer, that caller has usually tried someone else within the hour.</p></div>
+  </div>
+</section>
+
+<section class="band packs" id="packages">
+  <div class="wrap">
+    <h2>Pick where you want to start.</h2>
+    <p class="intro">Every package is done for you. Start with one, add the rest when it makes sense.</p>
+    <div class="grid">
+      <article class="pack">
+        <div class="top"><span class="flag"><i></i>Launch</span></div>
+        <h3>A website that gets you calls</h3>
+        <div class="price">from $1,500 <small>one time</small></div>
+        <ul>
+          <li>Fast, mobile-first site, up to 5 pages</li>
+          <li>Click-to-call, quote form and booking link</li>
+          <li>Your photos, services and service towns</li>
+          <li>Basic on-page SEO and Google Analytics</li>
+          <li>Hooked up to your domain, with HTTPS</li>
+        </ul>
+        <p class="for">Best for: no site, or a site you're embarrassed to send people to.</p>
+      </article>
+      <article class="pack">
+        <div class="top"><span class="flag"><i></i>Get found</span></div>
+        <h3>Show up on Google Maps</h3>
+        <div class="price">from $300 <small>/ month</small></div>
+        <ul>
+          <li>Google Business Profile set up and cleaned up</li>
+          <li>Weekly posts and fresh photos</li>
+          <li>A simple way for happy customers to leave reviews</li>
+          <li>Pages for the towns you serve</li>
+        </ul>
+        <p class="for">Best for: good work, but competitors rank above you.</p>
+      </article>
+      <article class="pack">
+        <div class="top"><span class="flag"><i></i>Never miss a lead</span></div>
+        <h3>Every caller gets an answer</h3>
+        <div class="price">from $150 <small>/ month</small></div>
+        <ul>
+          <li>Missed-call text-back within seconds</li>
+          <li>Web form and call leads in one simple list</li>
+          <li>Follow-up texts so quotes don't go quiet</li>
+        </ul>
+        <p class="for">Best for: owners who are on the job all day.</p>
+      </article>
+      <article class="pack star">
+        <div class="top"><span class="flag"><i></i>Care plan</span></div>
+        <h3>We look after it, you run the business</h3>
+        <div class="price">from $250 <small>/ month</small></div>
+        <ul>
+          <li>Hosting, security and backups</li>
+          <li>Updates and changes when you ask</li>
+          <li>A short monthly report: visits, calls, leads</li>
+          <li>Month to month, cancel any time</li>
+        </ul>
+        <p class="for">Best for: anyone who never wants to touch their website again.</p>
+      </article>
+    </div>
+    <div class="extra">
+      <div><b>Add-on: short video content.</b> Reels and short videos for your Google profile and social pages, filmed and edited for you.</div>
+      <a class="btn ghost" href="#contact">Ask about video</a>
+    </div>
+  </div>
+</section>
+
+<section class="band bundle" aria-label="Simple start">
+  <div class="wrap">
+    <div class="big">Launch + Care<small>The simple start for most local businesses.</small></div>
+    <div>
+      <p>We build the site, connect your domain and Google listing, and then keep it fast, safe and up to date every month. You get one number to call when something needs changing.</p>
+      <a class="btn book" href="#contact">Book a free call</a>
+    </div>
+  </div>
+</section>
+
+<section class="band steps" id="how">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <div class="row">
+      <div class="step"><p class="n">Step 1</p><h3>15-minute call</h3><p>You tell us about your business and what's not working. No pitch deck, no pressure.</p></div>
+      <div class="step"><p class="n">Step 2</p><h3>Clear plan and price</h3><p>A one-page plan with a fixed price and a launch date, so you know exactly what you're getting.</p></div>
+      <div class="step"><p class="n">Step 3</p><h3>We build it</h3><p>You send photos and a few answers. We write, design and set everything up, and you approve it before it goes live.</p></div>
+      <div class="step"><p class="n">Step 4</p><h3>Go live, keep climbing</h3><p>Your site and listing go live, and the care plan keeps them working while you run your business.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band why" aria-label="Why Bright Climb">
+  <div class="wrap">
+    <h2>Why owners work with Bright Climb</h2>
+    <ul>
+      <li><b>A real person, not a ticket queue.</b><span>You talk directly to the person building your site. Changes happen fast.</span></li>
+      <li><b>You own everything.</b><span>Your domain, your site and your Google listing stay in your name. No lock-in.</span></li>
+      <li><b>Modern tools, small-business prices.</b><span>We use AI and automation behind the scenes, so you get agency-quality work without agency overhead.</span></li>
+      <li><b>Built for calls, not awards.</b><span>Every page is judged by one thing: does it make the phone ring?</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band faq" id="faq">
+  <div class="wrap">
+    <h2>Questions owners ask</h2>
+    <div class="list">
+      <details><summary>Do I own the website?</summary><p>Yes. Your domain, your content and your Google Business Profile stay in your name. If you ever leave, you take it all with you.</p></details>
+      <details><summary>I already have a website. Can you fix it instead?</summary><p>Often, yes. On the call we'll look at what you have and tell you honestly whether a refresh or a rebuild makes more sense.</p></details>
+      <details><summary>Do I need to sign a long contract?</summary><p>No. Launch is a one-time project. Care plans and monthly services are month to month.</p></details>
+      <details><summary>How long does a new site take?</summary><p>We agree on a launch date on the first call. The biggest factor is how quickly we get your photos and approvals.</p></details>
+      <details><summary>What do I need to give you?</summary><p>Your logo if you have one, photos of your work, your list of services and the towns you serve. We'll send a short checklist and handle the rest.</p></details>
+      <details><summary>What kinds of businesses do you work with?</summary><p>Local service businesses: contractors, cleaners, home services, bars and restaurants, salons and shops. If customers find you on Google and call you, we can help.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <div class="side">
+      <h2>Let's get your phone ringing.</h2>
+      <p>Book a free 15-minute call, or send a note and we'll get back to you within one business day.</p>
+      <a class="btn book" id="bookBtn" href="#form">Book a free call</a>
+      <div class="direct" id="direct"></div>
+    </div>
+    <form id="form" novalidate>
+      <div class="two">
+        <label for="f-name">Your name<input id="f-name" name="name" autocomplete="name" required></label>
+        <label for="f-biz">Business name<input id="f-biz" name="business" autocomplete="organization"></label>
+      </div>
+      <div class="two">
+        <label for="f-phone">Phone<input id="f-phone" name="phone" type="tel" autocomplete="tel"></label>
+        <label for="f-email">Email<input id="f-email" name="email" type="email" autocomplete="email" required></label>
+      </div>
+      <fieldset>
+        <legend>What do you need help with?</legend>
+        <div class="chips">
+          <label><input type="checkbox" name="interest" value="Launch (website)">Website</label>
+          <label><input type="checkbox" name="interest" value="Get found (Google)">Google listing</label>
+          <label><input type="checkbox" name="interest" value="Never miss a lead">Missed calls</label>
+          <label><input type="checkbox" name="interest" value="Care plan">Care plan</label>
+          <label><input type="checkbox" name="interest" value="Video content">Video</label>
+        </div>
+      </fieldset>
+      <label for="f-msg">Anything else?<textarea id="f-msg" name="message" placeholder="Your website today, the towns you serve, what's not working..."></textarea></label>
+      <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn hot" type="submit" id="f-send">Send it</button>
+      <p id="status" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="#top"><svg viewBox="0 0 64 64" width="32" height="32" aria-hidden="true"><circle cx="40" cy="24" r="12" fill="#FF5A1F"/><path d="M4 58 L28 16 L52 58Z" fill="currentColor"/></svg>Bright Climb</a>
+    <span>Websites, Google visibility and lead follow-up for local businesses.</span>
+    <span>© <span id="yr">2026</span> Bright Climb</span>
+  </div>
+</footer>
+
+<div class="mbar"><a class="btn hot book" href="#contact">Book a call</a><a class="btn ghost" id="mcall" href="#contact">Contact</a></div>
+
+<script>
+{
+  // ===== Edit these four lines, then you're live =====
+  const CONFIG = {
+    BOOKING_URL: "",     // e.g. a Google Calendar booking page or Calendly link
+    FORM_ENDPOINT: "",   // e.g. https://formspree.io/f/xxxxxxx
+    EMAIL: "",           // e.g. hello@brightclimb.com
+    PHONE: ""            // e.g. +1 860 555 0100
+  };
+  // ====================================================
+
+  const $ = s => document.querySelector(s);
+  $("#yr").textContent = new Date().getFullYear();
+
+  if (CONFIG.BOOKING_URL) {
+    document.querySelectorAll(".book").forEach(a => { a.href = CONFIG.BOOKING_URL; a.target = "_blank"; a.rel = "noopener"; });
+  }
+
+  const direct = $("#direct");
+  if (CONFIG.PHONE) {
+    const tel = CONFIG.PHONE.replace(/[^+\d]/g, "");
+    const a = document.createElement("a"); a.href = "tel:" + tel; a.textContent = "Call or text " + CONFIG.PHONE; direct.append(a);
+    const m = $("#mcall"); m.href = "tel:" + tel; m.textContent = "Call";
+  }
+  if (CONFIG.EMAIL) {
+    const a = document.createElement("a"); a.href = "mailto:" + CONFIG.EMAIL; a.textContent = CONFIG.EMAIL; direct.append(a);
+  }
+
+  const form = $("#form"), status = $("#status"), send = $("#f-send");
+  const say = (t, cls) => { status.textContent = t; status.className = cls || ""; };
+
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    if (form._gotcha.value) return;
+    const name = $("#f-name").value.trim(), email = $("#f-email").value.trim(), phone = $("#f-phone").value.trim();
+    if (!name) { say("Please add your name.", "err"); $("#f-name").focus(); return; }
+    if (!email && !phone) { say("Please add an email or phone number so we can reach you.", "err"); $("#f-email").focus(); return; }
+    const data = {
+      name, email, phone,
+      business: $("#f-biz").value.trim(),
+      interest: [...form.querySelectorAll("input[name=interest]:checked")].map(i => i.value).join(", "),
+      message: $("#f-msg").value.trim()
+    };
+
+    if (CONFIG.FORM_ENDPOINT) {
+      send.disabled = true; say("Sending...");
+      try {
+        const r = await fetch(CONFIG.FORM_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(data) });
+        if (!r.ok) throw new Error(r.status);
+        form.reset(); say("Thanks, " + name + ". We got your message and will be in touch within one business day.", "ok");
+      } catch (err) {
+        say("Sorry, that didn't send." + (CONFIG.EMAIL ? " Please email " + CONFIG.EMAIL + " instead." : " Please try again in a minute."), "err");
+      } finally { send.disabled = false; }
+      return;
+    }
+
+    if (CONFIG.EMAIL) {
+      const body = Object.entries(data).filter(([, v]) => v).map(([k, v]) => k + ": " + v).join("\n");
+      location.href = "mailto:" + CONFIG.EMAIL + "?subject=" + encodeURIComponent("New inquiry from " + name) + "&body=" + encodeURIComponent(body);
+      say("Your email app should open with your message ready to send.", "ok");
+      return;
+    }
+    say("The contact form isn't connected yet. Please check back soon.", "err");
+  });
+}
+</script>
+</body>
+</html>
