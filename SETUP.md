@@ -55,7 +55,7 @@ Values verified against GitHub's docs: https://docs.github.com/en/pages/configur
 ## 4. Four settings to fill in (top of the script in index.html)
 
 ```
-BOOKING_URL   Google Calendar appointment page (included with Google Workspace) or Calendly link
+BOOKING_URL   set: Google Calendar "Bright Climb intro call" (connect@brightclimb.com), 15 min, Mon-Thu 6:30-8pm + Sat 9-11am ET, 24h notice
 FORM_ENDPOINT Formspree form URL (free plan, 50 submissions/month): https://formspree.io
 EMAIL         set to connect@brightclimb.com (change if leads should go elsewhere)
 PHONE         call/text number shown on the site
