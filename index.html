@@ -50,10 +50,12 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,18px);ma
 .logo{display:flex;align-items:center;gap:12px;font:850 24px/1 Archivo,sans-serif;font-stretch:118%;letter-spacing:.02em;text-decoration:none;margin-right:auto;color:var(--wht)}
 .logo img{height:40px;width:auto}
 nav .links{display:flex;gap:22px;font-weight:700;font-size:18px}
-nav .links a{text-decoration:none}
+nav .links a{text-decoration:none;white-space:nowrap}
+.book{white-space:nowrap}
 nav .links a:hover{color:var(--org)}
 nav .btn{min-height:48px;padding:10px 20px;font-size:18px}
-@media(max-width:860px){nav .links{display:none}}
+@media(max-width:1100px){nav .links{gap:16px;font-size:17px}}
+@media(max-width:960px){nav .links{display:none}}
 @media(max-width:420px){.logo span{display:none}}
 
 /* hero */
