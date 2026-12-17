@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bright Climb</title>
-<meta name="claude:search" content="Marketing website for Bright Climb, a small agency that builds websites, Google visibility and missed-call text-back systems for local businesses. Visitors read the packages and prices, then book a call or send a contact form. Black, white and orange poster style with the sun-and-mountain logo and an illustrated mountain trail whose flags mark each service.">
+<meta name="claude:search" content="Marketing website for Bright Climb, a small agency that builds websites, Google visibility and missed-call text-back systems for local businesses. Visitors read the packages and prices, a short case study of a client email outage fixed in 40 minutes and the hourly checks on every care plan, then book a call, ask for a free health check or send a contact form. Black, white and orange poster style with the sun-and-mountain logo and an illustrated mountain trail whose flags mark each service.">
 <meta name="description" content="Websites, Google visibility and lead follow-up for local businesses. Clear packages, fast launch, and a real person to call. Book a free 15-minute call.">
 <link rel="canonical" href="https://brightclimb.com/">
 <link rel="icon" href="favicon.png" type="image/png">
@@ -93,6 +93,38 @@ nav .btn{min-height:48px;padding:10px 20px;font-size:18px}
 .extra{margin-top:22px;display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between;border:3px dashed var(--blk);border-radius:28px;padding:24px clamp(24px,3vw,40px);font-size:19px}
 .extra b{font-size:24px;font-stretch:110%}
 
+
+/* proof */
+.proof .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:start}
+.proof .kicker{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:18px;color:var(--org);margin-bottom:16px}
+.proof .kicker i{width:18px;height:14px;background:var(--org);clip-path:polygon(0 0,100% 50%,0 100%)}
+.proof .story p{font-size:20px;margin-top:20px;max-width:44ch;color:var(--gry)}
+.proof .story p b{color:var(--blk)}
+.proof .story .btn{margin-top:30px}
+.tl{list-style:none;margin:0;padding:0;border:3px solid var(--blk);border-radius:28px;overflow:hidden}
+.tl li{display:grid;grid-template-columns:132px minmax(0,1fr);gap:18px;padding:22px clamp(20px,3vw,32px);border-top:3px solid var(--blk);align-items:baseline}
+.tl li:first-child{border-top:0}
+.tl .when{font:850 clamp(26px,2.6vw,36px)/1 Archivo,sans-serif;font-stretch:112%}
+.tl li span{font-size:18px}
+.tl li.bad{background:var(--lgt)}
+.tl li.fix{background:var(--org)}
+.tl li.now{background:var(--blk);color:var(--wht)}
+.tl li.now .when{color:var(--org)}
+@media(max-width:860px){.proof .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.tl li{grid-template-columns:minmax(0,1fr);gap:6px}}
+.proof .checks{display:block}
+.checks{margin-top:clamp(48px,6vw,80px);border-top:3px solid var(--blk);padding-top:36px}
+.checks h3{margin-bottom:24px}
+.checks ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.checks li{border:3px solid var(--blk);border-radius:20px;padding:18px 20px;font-size:18px}
+.checks li b{display:block;font-size:20px;font-stretch:108%;margin-bottom:4px}
+.checks li b:before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--org);margin-right:10px;vertical-align:1px}
+@media(max-width:860px){.checks ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.checks ul{grid-template-columns:minmax(0,1fr)}}
+.hero .save{display:flex;gap:14px;align-items:center;margin-top:30px;padding:14px 18px;border:2px solid #333;border-radius:18px;max-width:34rem;font-size:17px;color:#E6E6E6;text-decoration:none}
+.hero .save b{flex:none;color:var(--org);font:850 30px/1 Archivo,sans-serif;font-stretch:112%;white-space:nowrap}
+.hero .save:hover{border-color:var(--org)}
+
 /* bundle */
 .bundle .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
 .bundle .big{font:850 clamp(64px,10vw,150px)/.9 Archivo,sans-serif;font-stretch:115%;color:var(--org)}
@@ -167,6 +199,7 @@ footer img{height:96px;width:auto}
     <a class="logo" href="#top" aria-label="Bright Climb home"><img src="assets/mark-white.png" alt="" width="59" height="40"><span>BRIGHT CLIMB</span></a>
     <div class="links">
       <a href="#packages">Packages</a>
+      <a href="#proof">Proof</a>
       <a href="#how">How it works</a>
       <a href="#faq">FAQ</a>
       <a href="#contact">Contact</a>
@@ -185,6 +218,7 @@ footer img{height:96px;width:auto}
         <a class="btn ghost" href="#packages">See packages</a>
       </div>
       <p class="note">Clear prices. Month-to-month care. You own your site.</p>
+      <a class="save" href="#proof"><b>40 min</b><span>A client's email had been down for 12 days. We had it working again in 40 minutes. See how.</span></a>
     </div>
     <svg viewBox="0 0 600 540" role="img" aria-label="A mountain trail with four flags: Launch, Get found, Never miss a lead, Care plan at the summit">
       <circle cx="420" cy="190" r="120" fill="#F97316"/>
@@ -261,7 +295,7 @@ footer img{height:96px;width:auto}
         <div class="price">from $250 <small>/ month</small></div>
         <ul>
           <li>Hosting, security and backups</li>
-          <li>Daily checks on your domain, email and site, so we catch problems before your customers do</li>
+          <li>Hourly checks on your domain, email and site, so we catch problems before your customers do</li>
           <li>Updates and changes when you ask</li>
           <li>A short monthly report: visits, calls, leads</li>
           <li>Month to month, cancel any time</li>
@@ -272,6 +306,38 @@ footer img{height:96px;width:auto}
     <div class="extra">
       <div><b>Add-on: short video content.</b> Reels and short videos for your Google profile and social pages, filmed and edited for you.</div>
       <a class="btn ghost" href="#contact">Ask about video</a>
+    </div>
+  </div>
+</section>
+
+<section class="band proof" id="proof">
+  <div class="wrap">
+    <div class="story">
+      <p class="kicker"><i></i>A real save</p>
+      <h2>Twelve days of lost email. Fixed in 40 minutes.</h2>
+      <p>A local contractor's customer emails had quietly stopped arriving. Quote requests, invoices, job questions: none of it was getting through for almost two weeks, and it wasn't obvious why.</p>
+      <p><b>The cause wasn't the website or the inbox.</b> The domain registrar had put the domain on hold over an unverified contact email, and that hold switched off email for the whole domain.</p>
+      <p><b>We traced it the same day,</b> walked the owner through the one verification step, and pointed email back to Google. The domain now sits on our hourly checks, so a problem like this would show up within the hour, not twelve days later.</p>
+      <a class="btn book" href="#contact">Get a free health check</a>
+    </div>
+    <ol class="tl" aria-label="What happened">
+      <li class="bad"><span class="when">Day 1</span><span>Registrar holds the domain. Customer emails stop arriving.</span></li>
+      <li class="bad"><span class="when">Day 12</span><span>The problem lands on our desk. We start digging.</span></li>
+      <li class="fix"><span class="when">40 min</span><span>Cause found, domain verified, email pointed back to Google. Mail flowing again.</span></li>
+      <li class="now"><span class="when">Now</span><span>Checked every hour. If it breaks, we know before the customers do.</span></li>
+    </ol>
+  </div>
+  <div class="wrap checks">
+    <div>
+      <h3>What we check on every care plan, every hour</h3>
+      <ul>
+        <li><b>Your domain</b>Registered, active and not on hold, with the renewal date watched.</li>
+        <li><b>Your email</b>Mail still routes to your inbox, so customer emails don't vanish.</li>
+        <li><b>Spam protection</b>SPF, DKIM and DMARC set up, so your emails land in inboxes, not junk.</li>
+        <li><b>Your website</b>Up, loading, and answering on the right address.</li>
+        <li><b>Your security lock</b>The HTTPS certificate is valid and not about to expire.</li>
+        <li><b>Your settings</b>DNS records match what they should be, so nothing changes without us noticing.</li>
+      </ul>
     </div>
   </div>
 </section>
@@ -305,7 +371,7 @@ footer img{height:96px;width:auto}
       <li><b>A real person, not a ticket queue.</b><span>You talk directly to the person building your site. Changes happen fast.</span></li>
       <li><b>You own everything.</b><span>Your domain, your site and your Google listing stay in your name. No lock-in.</span></li>
       <li><b>Modern tools, small-business prices.</b><span>We use AI and automation behind the scenes, so you get agency-quality work without agency overhead.</span></li>
-      <li><b>We watch it every day.</b><span>Your domain, email and website get checked every morning. If something breaks, we're already fixing it.</span></li>
+      <li><b>We watch it around the clock.</b><span>Your domain, email and website get checked every hour. If something breaks, we're already fixing it.</span></li>
       <li><b>Built for calls, not awards.</b><span>Every page is judged by one thing: does it make the phone ring?</span></li>
     </ul>
   </div>
@@ -318,7 +384,8 @@ footer img{height:96px;width:auto}
       <details><summary>Do I own the website?</summary><p>Yes. Your domain, your content and your Google Business Profile stay in your name. If you ever leave, you take it all with you.</p></details>
       <details><summary>I already have a website. Can you fix it instead?</summary><p>Often, yes. On the call we'll look at what you have and tell you honestly whether a refresh or a rebuild makes more sense.</p></details>
       <details><summary>Do I need to sign a long contract?</summary><p>No. Launch is a one-time project. Care plans and monthly services are month to month.</p></details>
-      <details><summary>What if my email or website goes down?</summary><p>On a care plan we check your domain, email and website every morning. If something breaks, like a domain flagged by the registrar or email that quietly stops arriving, we know that day and start fixing it. Most owners only find out when a customer says their email bounced.</p></details>
+      <details><summary>What if my email or website goes down?</summary><p>On a care plan we check your domain, email and website every hour. If something breaks, like a domain flagged by the registrar or email that quietly stops arriving, we know within the hour and start fixing it. Most owners only find out when a customer says their email bounced.</p></details>
+      <details><summary>What is the free health check?</summary><p>Send us your web address. We run the same checks we use on care plans (domain status, email routing, spam protection, website and security certificate) and tell you in plain English what's fine and what needs fixing. No cost, no obligation.</p></details>
       <details><summary>How long does a new site take?</summary><p>We agree on a launch date on the first call. The biggest factor is how quickly we get your photos and approvals.</p></details>
       <details><summary>What do I need to give you?</summary><p>Your logo if you have one, photos of your work, your list of services and the towns you serve. We'll send a short checklist and handle the rest.</p></details>
       <details><summary>What kinds of businesses do you work with?</summary><p>Local service businesses: contractors, cleaners, home services, bars and restaurants, salons and shops. If customers find you on Google and call you, we can help.</p></details>
@@ -351,6 +418,7 @@ footer img{height:96px;width:auto}
           <label><input type="checkbox" name="interest" value="Never miss a lead">Missed calls</label>
           <label><input type="checkbox" name="interest" value="Care plan">Care plan</label>
           <label><input type="checkbox" name="interest" value="Video content">Video</label>
+          <label><input type="checkbox" name="interest" value="Free health check">Free health check</label>
         </div>
       </fieldset>
       <label for="f-msg">Anything else?<textarea id="f-msg" name="message" placeholder="Your website today, the towns you serve, what's not working..."></textarea></label>
