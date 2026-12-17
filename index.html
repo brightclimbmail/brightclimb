@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bright Climb</title>
-<meta name="claude:search" content="Marketing website for Bright Climb, a small agency that builds websites, Google visibility and missed-call text-back systems for local businesses. Visitors read the packages and prices, a short case study of a client email outage fixed in 40 minutes and the hourly checks on every care plan, then book a call, ask for a free health check or send a contact form. Black, white and orange poster style with the sun-and-mountain logo and an illustrated mountain trail whose flags mark each service.">
+<meta name="claude:search" content="Marketing website for Bright Climb, a small agency that builds websites, Google visibility and missed-call text-back systems for local businesses. Visitors read the packages and prices, a short case study of a client email outage fixed in 40 minutes and the hourly checks on every care plan, then book a call, ask for a free health check or send a contact form. Black, white and orange poster style with the sun-and-mountain logo; the hero shows a sample hourly check ticket on an orange sun, and the packages read like a contractor price sheet.">
 <meta name="description" content="Websites, Google visibility and lead follow-up for local businesses. Clear packages, fast launch, and a real person to call. Book a free 15-minute call.">
 <link rel="canonical" href="https://brightclimb.com/">
 <link rel="icon" href="favicon.png" type="image/png">
@@ -14,7 +14,7 @@
 <meta property="og:description" content="Websites, Google visibility and lead follow-up for local businesses. Book a free 15-minute call.">
 <meta property="og:url" content="https://brightclimb.com/">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#0A0A0A">
+<meta name="theme-color" content="#000000">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap" rel="stylesheet">
@@ -23,159 +23,198 @@
 </script>
 <style>
 :root{color-scheme:light;
---blk:#0A0A0A;--wht:#FFFFFF;--org:#F97316;--gry:#5C5C5C;--lgt:#F4F4F4}
+--blk:#000;--wht:#FFFFFF;--org:#F97316;--gry:#555;--lgt:#F3F3F1;--rule:#000}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 body{margin:0;background:var(--wht);color:var(--blk);font:19px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
 img,svg{max-width:100%}
 a{color:inherit}
-h1,h2,h3{font-family:Archivo,"Arial Black",sans-serif;font-stretch:115%;font-weight:850;line-height:1.02;margin:0;letter-spacing:-.01em}
-h1{font-size:clamp(46px,7.6vw,108px)}
-h2{font-size:clamp(38px,5.6vw,76px)}
-h3{font-size:clamp(26px,2.6vw,34px)}
+h1,h2,h3{font-family:Archivo,"Arial Black",sans-serif;font-stretch:118%;font-weight:850;line-height:1;margin:0;letter-spacing:-.02em}
+h1{font-size:clamp(46px,7.4vw,112px);letter-spacing:-.03em}
+h2{font-size:clamp(38px,5.4vw,76px)}
+h3{font-size:clamp(24px,2.4vw,32px);letter-spacing:-.01em}
 p{margin:0}
 .band{padding-block:clamp(56px,8vw,120px);padding-inline:max(5vw,18px)}
 .wrap{max-width:1240px;margin:0 auto}
 .dark{background:var(--blk);color:var(--wht)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:14px 28px;border-radius:999px;font:800 20px/1 Archivo,sans-serif;font-stretch:110%;text-decoration:none;border:3px solid var(--org);background:var(--org);color:var(--blk);cursor:pointer;transition:transform .15s}
-.btn:hover{transform:translateY(-2px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:14px 26px;border-radius:6px;font:800 19px/1 Archivo,sans-serif;font-stretch:110%;text-decoration:none;border:3px solid var(--org);background:var(--org);color:var(--blk);cursor:pointer;transition:transform .1s ease-out,background-color .15s ease-out,color .15s ease-out;-webkit-tap-highlight-color:transparent}
+.btn:active{transform:scale(.97)}
+.btn:hover{background:var(--blk);border-color:var(--blk);color:var(--wht)}
+.dark .btn:hover,nav .btn:hover,.mbar .btn:hover{background:var(--wht);border-color:var(--wht);color:var(--blk)}
 .btn.ghost{background:transparent;color:inherit;border-color:currentColor}
+.btn.ghost:hover{background:var(--blk);border-color:var(--blk);color:var(--wht)}
+.dark .btn.ghost:hover,.mbar .btn.ghost:hover{background:var(--wht);border-color:var(--wht);color:var(--blk)}
 .btn.ink{background:var(--blk);border-color:var(--blk);color:var(--wht)}
+.btn.ink:hover{background:var(--org);border-color:var(--org);color:var(--blk)}
 :focus-visible{outline:4px solid var(--org);outline-offset:3px}
 
 /* nav */
-nav{position:sticky;top:0;z-index:10;background:var(--blk);color:var(--wht);border-bottom:1px solid #222}
+nav{position:sticky;top:0;z-index:10;background:var(--blk);color:var(--wht);border-bottom:1px solid #262626}
 nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,18px);max-width:none}
-.logo{display:flex;align-items:center;gap:12px;font:850 24px/1 Archivo,sans-serif;font-stretch:118%;letter-spacing:.02em;text-decoration:none;margin-right:auto;color:var(--wht)}
+.logo{display:flex;align-items:center;gap:12px;font:850 24px/1 Archivo,sans-serif;font-stretch:125%;letter-spacing:.02em;text-decoration:none;margin-right:auto;color:var(--wht)}
 .logo img{height:40px;width:auto}
-nav .links{display:flex;gap:22px;font-weight:700;font-size:18px}
-nav .links a{text-decoration:none;white-space:nowrap}
+nav .links{display:flex;gap:24px;font-weight:700;font-size:17px}
+nav .links a{text-decoration:none;white-space:nowrap;text-underline-offset:6px;text-decoration-thickness:2px}
+nav .links a:hover{text-decoration:underline;text-decoration-color:var(--org)}
 .book{white-space:nowrap}
-nav .links a:hover{color:var(--org)}
-nav .btn{min-height:48px;padding:10px 20px;font-size:18px}
-@media(max-width:1100px){nav .links{gap:16px;font-size:17px}}
+nav .btn{min-height:46px;padding:10px 18px;font-size:17px}
+@media(max-width:1100px){nav .links{gap:16px;font-size:16px}}
 @media(max-width:960px){nav .links{display:none}}
 @media(max-width:420px){.logo span{display:none}}
 
 /* hero */
-.hero{padding-top:clamp(36px,5vw,72px);padding-bottom:0}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
-.hero .copy{padding-bottom:clamp(40px,6vw,96px)}
-.hero h1 em{font-style:normal;color:var(--org)}
-.hero p.lead{font-size:clamp(21px,2vw,26px);max-width:30ch;margin:28px 0 34px;color:#E6E6E6}
-.hero .cta{display:flex;flex-wrap:wrap;gap:14px}
-.hero .note{margin-top:22px;font-size:17px;color:#BDBDBD}
-.hero svg{display:block;width:100%;height:auto}
-@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero .copy{padding-bottom:8px}}
+.hero{padding-top:clamp(40px,6vw,88px);padding-bottom:clamp(56px,7vw,110px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,72px);align-items:center}
+.hero p.lead{font-size:clamp(21px,2vw,25px);max-width:31ch;margin:28px 0 34px;color:#E8E8E8}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px}
+.hero .note{margin-top:20px;font-size:17px;color:#B8B8B8}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
 
-/* problem strip */
-.strip{background:var(--org);color:var(--blk);padding-block:clamp(40px,5vw,72px);padding-inline:max(5vw,18px)}
-.strip .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,48px)}
-.strip b{display:block;font:850 clamp(26px,2.8vw,38px)/1.05 Archivo,sans-serif;font-stretch:115%;margin-bottom:10px}
-.strip p{font-size:18px}
-@media(max-width:760px){.strip .wrap{grid-template-columns:minmax(0,1fr)}}
+/* the one bold move: an hourly check ticket sitting on the sun */
+.board{position:relative;isolation:isolate;padding:clamp(18px,3vw,36px) 0 0 clamp(18px,3vw,36px)}
+.board:before{content:"";position:absolute;z-index:-1;top:0;left:0;width:min(78%,360px);aspect-ratio:1;border-radius:50%;background:var(--org)}
+.ticket{background:var(--wht);color:var(--blk);border-radius:4px;box-shadow:14px 14px 0 #262626;max-width:470px;margin-left:auto}
+.ticket header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:20px 24px 16px;border-bottom:3px solid var(--blk)}
+.ticket header b{font:850 22px/1.1 Archivo,sans-serif;font-stretch:118%}
+.ticket header span{font-size:15px;color:var(--gry);white-space:nowrap}
+.ticket ul{list-style:none;margin:0;padding:6px 24px}
+.ticket li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid #DDD;font-size:17px}
+.ticket li:last-child{border-bottom:0}
+.ticket li b{font-weight:750}
+.ticket li em{font-style:normal;color:var(--gry);font-size:15px;text-align:right}
+.tick{width:24px;height:24px;border-radius:50%;background:var(--blk);display:grid;place-items:center}
+.tick svg{width:14px;height:14px}
+.tick path{stroke:var(--org);stroke-width:3.4;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:20;stroke-dashoffset:0}
+.ticket footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 24px 18px;border-top:3px solid var(--blk);font-size:15px;color:var(--gry)}
+.ticket footer b{color:var(--blk)}
+.js .ticket li{opacity:0;transform:translateY(6px)}
+.js .ticket.run li{animation:row .32s cubic-bezier(.2,.8,.2,1) forwards}
+.js .ticket.run li .tick path{stroke-dashoffset:20;animation:draw .28s ease-out forwards}
+.js .ticket.run li:nth-child(1),.js .ticket.run li:nth-child(1) path{animation-delay:.25s}
+.js .ticket.run li:nth-child(2),.js .ticket.run li:nth-child(2) path{animation-delay:.45s}
+.js .ticket.run li:nth-child(3),.js .ticket.run li:nth-child(3) path{animation-delay:.65s}
+.js .ticket.run li:nth-child(4),.js .ticket.run li:nth-child(4) path{animation-delay:.85s}
+.js .ticket.run li:nth-child(5),.js .ticket.run li:nth-child(5) path{animation-delay:1.05s}
+.js .ticket.run li:nth-child(6),.js .ticket.run li:nth-child(6) path{animation-delay:1.25s}
+@keyframes row{to{opacity:1;transform:none}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){.js .ticket li{opacity:1;transform:none}.js .ticket li .tick path{stroke-dashoffset:0}}
+.save{display:block;margin-top:26px;max-width:470px;margin-left:auto;font-size:17px;color:#E8E8E8;text-decoration:none}
+.save b{color:var(--org)}
+.save:hover span{text-decoration:underline;text-decoration-color:var(--org);text-underline-offset:4px}
+@media(max-width:900px){.ticket,.save{margin-left:0}.board:before{width:min(70%,300px)}}
 
-/* packages */
+/* problem ledger */
+.strip{background:var(--org);color:var(--blk);padding-block:clamp(44px,6vw,88px);padding-inline:max(5vw,18px)}
+.strip .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,80px);align-items:start}
+.strip h2{font-size:clamp(34px,4.2vw,60px);max-width:11ch}
+.strip dl{margin:0;border-top:3px solid var(--blk)}
+.strip dl div{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:12px 32px;padding:22px 0;border-bottom:3px solid var(--blk)}
+.strip dt{font:850 clamp(22px,2.2vw,30px)/1.1 Archivo,sans-serif;font-stretch:115%}
+.strip dd{margin:0;font-size:18px}
+@media(max-width:860px){.strip .wrap,.strip dl div{grid-template-columns:minmax(0,1fr)}}
+
+/* packages as a price sheet */
 .packs h2{max-width:16ch}
-.packs .intro{font-size:22px;max-width:46ch;margin:20px 0 48px;color:var(--gry)}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
-@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}}
-.pack{background:var(--wht);border:3px solid var(--blk);border-radius:28px;padding:clamp(24px,3vw,40px);display:flex;flex-direction:column;gap:14px}
-.pack .flag{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:16px;color:var(--gry)}
-.pack .flag i{width:18px;height:14px;background:var(--org);clip-path:polygon(0 0,100% 50%,0 100%)}
-.price{font:850 clamp(36px,4vw,54px)/1 Archivo,sans-serif;font-stretch:110%}
-.price small{font-size:20px;font-weight:700;color:var(--gry)}
-.pack ul{margin:6px 0 0;padding-left:22px;display:grid;gap:6px;font-size:18px}
+.packs .intro{font-size:21px;max-width:46ch;margin:20px 0 44px;color:var(--gry)}
+.sheet{border-top:4px solid var(--blk)}
+.pack{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr) auto;gap:20px clamp(24px,4vw,56px);padding:clamp(26px,3vw,40px) 0;border-bottom:2px solid var(--blk);align-items:start}
+.pack .name{font:850 15px/1 Archivo,sans-serif;font-stretch:118%;color:var(--org);margin-bottom:12px;letter-spacing:.01em}
+.pack h3{max-width:14ch}
+.pack .for{font-size:17px;color:var(--gry);margin-top:14px;max-width:30ch}
+.pack ul{margin:0;padding-left:20px;display:grid;gap:7px;font-size:18px}
 .pack li::marker{color:var(--org)}
-.pack .for{font-size:18px;color:var(--gry)}
-.pack.star{background:var(--blk);border-color:var(--blk);color:var(--wht)}
-.pack.star .flag,.pack.star .price small,.pack.star .for{color:#CFCFCF}
+.price{font:850 clamp(34px,3.6vw,50px)/1 Archivo,sans-serif;font-stretch:112%;text-align:right;white-space:nowrap}
+.price .from{display:block;font-size:17px;font-weight:700;color:var(--gry);margin-bottom:6px;font-stretch:100%}
+.pack.star .price .from{color:#BDBDBD}
+.price small{display:block;font-size:17px;font-weight:700;color:var(--gry);margin-top:8px;font-stretch:100%}
+.pack.star{background:var(--blk);color:var(--wht);border-bottom:0;padding-inline:clamp(20px,3vw,40px);margin-inline:calc(-1 * clamp(20px,3vw,40px));border-radius:4px}
+.pack.star .for,.pack.star .price small{color:#BDBDBD}
 .pack.star .price{color:var(--org)}
-.extra{margin-top:22px;display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between;border:3px dashed var(--blk);border-radius:28px;padding:24px clamp(24px,3vw,40px);font-size:19px}
-.extra b{font-size:24px;font-stretch:110%}
-
+@media(max-width:860px){.pack{grid-template-columns:minmax(0,1fr) auto}.pack ul{grid-column:1/-1;grid-row:2}.pack .price{grid-column:2;grid-row:1}}
+@media(max-width:520px){.pack{grid-template-columns:minmax(0,1fr)}.pack .price{grid-column:1;grid-row:auto;text-align:left}.pack ul{grid-row:auto}}
+.extra{margin-top:28px;display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between;font-size:19px}
+.extra b{font-size:22px;font-stretch:110%}
 
 /* proof */
 .proof .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:start}
-.proof .kicker{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:18px;color:var(--org);margin-bottom:16px}
-.proof .kicker i{width:18px;height:14px;background:var(--org);clip-path:polygon(0 0,100% 50%,0 100%)}
 .proof .story p{font-size:20px;margin-top:20px;max-width:44ch;color:var(--gry)}
 .proof .story p b{color:var(--blk)}
 .proof .story .btn{margin-top:30px}
-.tl{list-style:none;margin:0;padding:0;border:3px solid var(--blk);border-radius:28px;overflow:hidden}
-.tl li{display:grid;grid-template-columns:132px minmax(0,1fr);gap:18px;padding:22px clamp(20px,3vw,32px);border-top:3px solid var(--blk);align-items:baseline}
-.tl li:first-child{border-top:0}
-.tl .when{font:850 clamp(26px,2.6vw,36px)/1 Archivo,sans-serif;font-stretch:112%}
+.tl{list-style:none;margin:0;padding:0;border-left:4px solid var(--blk)}
+.tl li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px;padding:20px 0 20px 26px;position:relative;align-items:baseline}
+.tl li:before{content:"";position:absolute;left:-12px;top:28px;width:20px;height:20px;border-radius:50%;background:var(--wht);border:4px solid var(--blk)}
+.tl .when{white-space:nowrap;font:850 clamp(26px,2.6vw,36px)/1 Archivo,sans-serif;font-stretch:112%}
 .tl li span{font-size:18px}
-.tl li.bad{background:var(--lgt)}
-.tl li.fix{background:var(--org)}
-.tl li.now{background:var(--blk);color:var(--wht)}
+.tl li.bad .when{color:#8A8A8A}
+.tl li.fix:before{background:var(--org)}
+.tl li.fix .when{color:var(--org)}
+.tl li.now{background:var(--blk);color:var(--wht);border-radius:4px;margin-left:-4px;padding-left:30px}
+.tl li.now:before{background:var(--org);border-color:var(--org);left:-12px}
 .tl li.now .when{color:var(--org)}
 @media(max-width:860px){.proof .wrap{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:480px){.tl li{grid-template-columns:minmax(0,1fr);gap:6px}}
-.proof .checks{display:block}
-.checks{margin-top:clamp(48px,6vw,80px);border-top:3px solid var(--blk);padding-top:36px}
-.checks h3{margin-bottom:24px}
-.checks ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.checks li{border:3px solid var(--blk);border-radius:20px;padding:18px 20px;font-size:18px}
-.checks li b{display:block;font-size:20px;font-stretch:108%;margin-bottom:4px}
-.checks li b:before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--org);margin-right:10px;vertical-align:1px}
-@media(max-width:860px){.checks ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.checks ul{grid-template-columns:minmax(0,1fr)}}
-.hero .save{display:flex;gap:14px;align-items:center;margin-top:30px;padding:14px 18px;border:2px solid #333;border-radius:18px;max-width:34rem;font-size:17px;color:#E6E6E6;text-decoration:none}
-.hero .save b{flex:none;color:var(--org);font:850 30px/1 Archivo,sans-serif;font-stretch:112%;white-space:nowrap}
-.hero .save:hover{border-color:var(--org)}
+.checks{margin-top:clamp(48px,6vw,80px);border-top:4px solid var(--blk);padding-top:36px;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,80px)}
+.checks h3{max-width:16ch}
+.checks dl{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 36px}
+.checks dt{font-weight:800;font-size:20px;font-stretch:108%;margin-bottom:4px}
+.checks dd{margin:0;font-size:17px;color:var(--gry)}
+@media(max-width:860px){.checks{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.checks dl{grid-template-columns:minmax(0,1fr)}}
 
 /* bundle */
 .bundle .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
-.bundle .big{font:850 clamp(64px,10vw,150px)/.9 Archivo,sans-serif;font-stretch:115%;color:var(--org)}
-.bundle .big small{display:block;font-size:clamp(22px,2vw,28px);font-weight:700;margin-top:14px;line-height:1.3;color:var(--wht)}
-.bundle p{font-size:21px;margin:20px 0 28px;max-width:40ch;color:#E6E6E6}
+.bundle .big{font:850 clamp(60px,9.5vw,144px)/.9 Archivo,sans-serif;font-stretch:120%;letter-spacing:-.03em;color:var(--org)}
+.bundle .big small{display:block;font-size:clamp(21px,2vw,27px);font-weight:700;margin-top:16px;line-height:1.3;color:var(--wht);letter-spacing:0;font-stretch:100%}
+.bundle p{font-size:21px;margin:0 0 28px;max-width:40ch;color:#E8E8E8}
 @media(max-width:860px){.bundle .wrap{grid-template-columns:minmax(0,1fr)}}
 
-/* steps */
-.steps .row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:48px;border-top:3px solid var(--blk)}
-.step{padding:26px 22px 8px 0;position:relative}
-.step:before{content:"";position:absolute;top:-12px;left:0;width:21px;height:21px;border-radius:50%;background:var(--org);border:3px solid var(--blk)}
-.step .n{font:850 22px/1 Archivo,sans-serif;color:var(--org);margin:8px 0 10px}
-.step h3{font-size:clamp(24px,2.2vw,30px);margin-bottom:10px}
+/* steps (a real sequence, so numbered) */
+.steps .row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 28px;margin-top:48px;counter-reset:s}
+.step{border-top:4px solid var(--blk);padding-top:18px}
+.step .n{font:850 clamp(40px,4vw,56px)/1 Archivo,sans-serif;font-stretch:120%;color:var(--org);margin-bottom:14px}
+.step h3{font-size:clamp(22px,2vw,28px);margin-bottom:10px}
 .step p{font-size:18px;color:var(--gry)}
-@media(max-width:860px){.steps .row{grid-template-columns:minmax(0,1fr);border-top:0;border-left:3px solid var(--blk);margin-left:10px}.step{padding:4px 0 30px 30px}.step:before{top:6px;left:-13px}}
+@media(max-width:860px){.steps .row{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 28px}}
+@media(max-width:520px){.steps .row{grid-template-columns:minmax(0,1fr)}}
 
 /* why */
 .why{background:var(--org);color:var(--blk)}
 .why .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(28px,5vw,80px)}
-.why ul{list-style:none;margin:0;padding:0;display:grid;gap:26px}
-.why li b{display:block;font:850 clamp(24px,2.4vw,32px)/1.1 Archivo,sans-serif;font-stretch:112%;margin-bottom:6px}
+.why ul{list-style:none;margin:0;padding:0;border-top:3px solid var(--blk)}
+.why li{padding:20px 0;border-bottom:3px solid var(--blk)}
+.why li b{display:block;font:850 clamp(22px,2.2vw,30px)/1.1 Archivo,sans-serif;font-stretch:112%;margin-bottom:6px}
 .why li span{font-size:18px}
 @media(max-width:860px){.why .wrap{grid-template-columns:minmax(0,1fr)}}
 
 /* faq */
-.faq .list{margin-top:36px;border-top:3px solid var(--blk)}
-details{border-bottom:3px solid var(--blk)}
-summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;padding:24px 0;font:800 clamp(21px,2vw,27px)/1.2 Archivo,sans-serif;font-stretch:108%}
+.faq .list{margin-top:36px;border-top:4px solid var(--blk)}
+details{border-bottom:2px solid var(--blk)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;padding:22px 0;font:800 clamp(20px,2vw,26px)/1.2 Archivo,sans-serif;font-stretch:108%}
 summary::-webkit-details-marker{display:none}
-summary:after{content:"+";font-size:34px;line-height:.8;color:var(--org)}
-details[open] summary:after{content:"−"}
+summary:after{content:"+";font-size:34px;line-height:.8;color:var(--org);transition:transform .2s ease-out}
+details[open] summary:after{transform:rotate(45deg)}
 details p{padding:0 0 24px;max-width:62ch;color:var(--gry)}
 
 /* contact */
 .contact .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px)}
-.contact .side p{font-size:21px;margin:20px 0 30px;max-width:30ch;color:#E6E6E6}
+.contact .side p{font-size:21px;margin:20px 0 30px;max-width:30ch;color:#E8E8E8}
 .contact .direct{display:grid;gap:10px;font-size:20px;font-weight:700;margin-top:26px}
 .contact .direct a{text-decoration-color:var(--org);text-decoration-thickness:2px}
 @media(max-width:860px){.contact .wrap{grid-template-columns:minmax(0,1fr)}}
-form{background:var(--wht);color:var(--blk);border-radius:28px;padding:clamp(22px,3vw,40px);display:grid;gap:18px}
+form{background:var(--wht);color:var(--blk);border-radius:4px;padding:clamp(22px,3vw,40px);display:grid;gap:18px;box-shadow:14px 14px 0 var(--org)}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-@media(max-width:560px){.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.two{grid-template-columns:minmax(0,1fr)}form{box-shadow:8px 8px 0 var(--org)}}
 label{display:grid;gap:6px;font-weight:700;font-size:17px}
-input,textarea{font:18px/1.4 Archivo,sans-serif;color:var(--blk);background:var(--lgt);border:2px solid var(--blk);border-radius:14px;padding:13px 14px;min-height:52px;width:100%}
+input,textarea{font:18px/1.4 Archivo,sans-serif;color:var(--blk);background:var(--lgt);border:0;border-bottom:3px solid var(--blk);border-radius:2px 2px 0 0;padding:13px 14px;min-height:52px;width:100%}
+input:focus,textarea:focus{outline:none;border-bottom-color:var(--org);background:#FFF4EC}
 textarea{min-height:120px;resize:vertical}
 fieldset{border:0;margin:0;padding:0}
 legend{font-weight:700;font-size:17px;margin-bottom:8px}
-.chips{display:flex;flex-wrap:wrap;gap:10px}
-.chips label{display:inline-flex;align-items:center;gap:8px;font-weight:600;border:2px solid var(--blk);border-radius:999px;padding:8px 16px;min-height:46px;cursor:pointer}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{display:inline-flex;align-items:center;gap:8px;font-weight:600;border:2px solid var(--blk);border-radius:4px;padding:8px 14px;min-height:46px;cursor:pointer;transition:transform .1s ease-out}
+.chips label:active{transform:scale(.97)}
 .chips input{width:20px;height:20px;min-height:0;accent-color:var(--org)}
 .chips label:has(input:checked){background:var(--blk);color:var(--wht)}
 .hp{position:absolute;left:-9999px}
@@ -183,14 +222,14 @@ legend{font-weight:700;font-size:17px;margin-bottom:8px}
 #status.ok{color:#0b6b3a}
 #status.err{color:#b3261e}
 
-footer{background:var(--blk);color:var(--wht);padding:48px max(5vw,18px);border-top:1px solid #222}
-footer .wrap{display:flex;flex-wrap:wrap;gap:20px 32px;justify-content:space-between;align-items:center;font-size:17px;color:#CFCFCF}
-footer img{height:96px;width:auto}
+body>footer{background:var(--blk);color:var(--wht);padding:48px max(5vw,18px);border-top:1px solid #262626}
+body>footer .wrap{display:flex;flex-wrap:wrap;gap:20px 32px;justify-content:space-between;align-items:center;font-size:17px;color:#CFCFCF}
+body>footer img{height:96px;width:auto}
 
 .mbar{display:none}
 @media(max-width:640px){
  .mbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:sticky;bottom:0;z-index:10;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:var(--blk);color:var(--wht)}
- .mbar .btn{min-height:50px;font-size:18px;padding:10px}
+ .mbar .btn{min-height:50px;font-size:17px;padding:10px}
 }
 </style>
 </head>
@@ -220,33 +259,33 @@ footer img{height:96px;width:auto}
         <a class="btn ghost" href="#packages">See packages</a>
       </div>
       <p class="note">Clear prices. Month-to-month care. You own your site.</p>
-      <a class="save" href="#proof"><b>40 min</b><span>A client's email had been down for 12 days. We had it working again in 40 minutes. See how.</span></a>
     </div>
-    <svg viewBox="0 0 600 540" role="img" aria-label="A mountain trail with four flags: Launch, Get found, Never miss a lead, Care plan at the summit">
-      <circle cx="420" cy="190" r="120" fill="#F97316"/>
-      <path d="M0 420 C60 370 90 340 130 310 C170 340 190 360 220 370 C260 310 290 280 330 250 C380 300 410 330 450 340 C490 300 520 280 560 270 C580 285 590 295 600 300 L600 540 L0 540Z" fill="#222"/>
-      <path d="M10 540 C110 430 200 300 300 96 C360 230 450 400 600 520 L600 540Z" fill="#FFFFFF"/>
-      <path d="M300 96 C360 230 450 400 600 520 L600 540 L360 540 C340 400 322 240 300 96Z" fill="#D9D9D9"/>
-      <path d="M150 530 L430 470 L210 410 L380 345 L250 285 L330 225 L300 120" fill="none" stroke="#0A0A0A" stroke-width="5" stroke-dasharray="2 14" stroke-linecap="round"/>
-      <g font-family="Archivo, Arial, sans-serif" font-weight="800" font-size="19">
-        <g transform="translate(430 470)"><line x1="0" y1="0" x2="0" y2="-46" stroke="#0A0A0A" stroke-width="4"/><path d="M2 -46 L30 -36 L2 -26Z" fill="#F97316"/>
-          <rect x="18" y="-22" width="86" height="34" rx="17" fill="#0A0A0A"/><text x="61" y="1" text-anchor="middle" fill="#fff">Launch</text></g>
-        <g transform="translate(210 410)"><line x1="0" y1="0" x2="0" y2="-46" stroke="#0A0A0A" stroke-width="4"/><path d="M2 -46 L30 -36 L2 -26Z" fill="#F97316"/>
-          <rect x="-132" y="-22" width="120" height="34" rx="17" fill="#0A0A0A"/><text x="-72" y="1" text-anchor="middle" fill="#fff">Get found</text></g>
-        <g transform="translate(380 345)"><line x1="0" y1="0" x2="0" y2="-46" stroke="#0A0A0A" stroke-width="4"/><path d="M2 -46 L30 -36 L2 -26Z" fill="#F97316"/>
-          <rect x="18" y="-22" width="190" height="34" rx="17" fill="#0A0A0A"/><text x="113" y="1" text-anchor="middle" fill="#fff">Never miss a lead</text></g>
-        <g transform="translate(300 120)"><line x1="0" y1="0" x2="0" y2="-58" stroke="#fff" stroke-width="4"/><path d="M2 -58 L36 -46 L2 -34Z" fill="#F97316"/>
-          <rect x="42" y="-64" width="118" height="34" rx="17" fill="#fff"/><text x="101" y="-41" text-anchor="middle" fill="#0A0A0A">Care plan</text></g>
-      </g>
-    </svg>
+    <div class="board">
+      <div class="ticket" id="ticket" role="img" aria-label="Sample hourly care-plan check: domain, email, spam protection, website, security lock and settings all passing">
+        <header><b>Hourly check</b><span>Sample report</span></header>
+        <ul>
+          <li><span class="tick"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 7.5 L5.8 10.5 L11.5 3.5"/></svg></span><b>Domain</b><em>Active, not on hold</em></li>
+          <li><span class="tick"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 7.5 L5.8 10.5 L11.5 3.5"/></svg></span><b>Email</b><em>Reaching your inbox</em></li>
+          <li><span class="tick"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 7.5 L5.8 10.5 L11.5 3.5"/></svg></span><b>Spam protection</b><em>SPF, DKIM, DMARC</em></li>
+          <li><span class="tick"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 7.5 L5.8 10.5 L11.5 3.5"/></svg></span><b>Website</b><em>Up and loading</em></li>
+          <li><span class="tick"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 7.5 L5.8 10.5 L11.5 3.5"/></svg></span><b>Security lock</b><em>HTTPS valid</em></li>
+          <li><span class="tick"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 7.5 L5.8 10.5 L11.5 3.5"/></svg></span><b>Settings</b><em>No surprise changes</em></li>
+        </ul>
+        <footer><span>Last check <b id="lastCheck">on the hour</b></span><span>Next one in under an hour</span></footer>
+      </div>
+      <a class="save" href="#proof"><span>A client's email had been down for 12 days. <b>We had it working again in 40 minutes.</b> See how.</span></a>
+    </div>
   </div>
 </header>
 
-<section class="strip" aria-label="What we fix">
+<section class="strip" aria-labelledby="leak">
   <div class="wrap">
-    <div><b>Customers can't find you.</b><p>If you're not near the top of Google Maps, the call goes to the next name on the list.</p></div>
-    <div><b>Your site isn't helping.</b><p>Slow, dated or missing sites lose the visitor before they ever pick up the phone.</p></div>
-    <div><b>Missed calls go cold.</b><p>When you're on a job and can't answer, that caller has usually tried someone else within the hour.</p></div>
+    <h2 id="leak">Where local calls get lost</h2>
+    <dl>
+      <div><dt>Customers can't find you.</dt><dd>If you're not near the top of Google Maps, the call goes to the next name on the list.</dd></div>
+      <div><dt>Your site isn't helping.</dt><dd>Slow, dated or missing sites lose the visitor before they ever pick up the phone.</dd></div>
+      <div><dt>Missed calls go cold.</dt><dd>When you're on a job and can't answer, that caller has usually tried someone else within the hour.</dd></div>
+    </dl>
   </div>
 </section>
 
@@ -254,11 +293,9 @@ footer img{height:96px;width:auto}
   <div class="wrap">
     <h2>Pick where you want to start.</h2>
     <p class="intro">Every package is done for you. Start with one, add the rest when it makes sense.</p>
-    <div class="grid">
+    <div class="sheet">
       <article class="pack">
-        <div class="top"><span class="flag"><i></i>Launch</span></div>
-        <h3>A website that gets you calls</h3>
-        <div class="price">from $2,000 <small>one time</small></div>
+        <div><p class="name">Launch</p><h3>A website that gets you calls</h3><p class="for">Best for: no site, or a site you're embarrassed to send people to.</p></div>
         <ul>
           <li>Fast, mobile-first site, up to 5 pages</li>
           <li>Click-to-call, quote form and booking link</li>
@@ -266,35 +303,29 @@ footer img{height:96px;width:auto}
           <li>Basic on-page SEO and Google Analytics</li>
           <li>Hooked up to your domain, with HTTPS</li>
         </ul>
-        <p class="for">Best for: no site, or a site you're embarrassed to send people to.</p>
+        <div class="price"><span class="from">from</span>$2,000<small>one time</small></div>
       </article>
       <article class="pack">
-        <div class="top"><span class="flag"><i></i>Get found</span></div>
-        <h3>Show up on Google Maps</h3>
-        <div class="price">from $300 <small>/ month</small></div>
+        <div><p class="name">Get found</p><h3>Show up on Google Maps</h3><p class="for">Best for: good work, but competitors rank above you.</p></div>
         <ul>
           <li>Google Business Profile set up and cleaned up</li>
           <li>Weekly posts and fresh photos</li>
           <li>A simple way for happy customers to leave reviews</li>
           <li>Pages for the towns you serve</li>
         </ul>
-        <p class="for">Best for: good work, but competitors rank above you.</p>
+        <div class="price"><span class="from">from</span>$300<small>per month</small></div>
       </article>
       <article class="pack">
-        <div class="top"><span class="flag"><i></i>Never miss a lead</span></div>
-        <h3>Every caller gets an answer</h3>
-        <div class="price">from $150 <small>/ month</small></div>
+        <div><p class="name">Never miss a lead</p><h3>Every caller gets an answer</h3><p class="for">Best for: owners who are on the job all day.</p></div>
         <ul>
           <li>Missed-call text-back within seconds</li>
           <li>Web form and call leads in one simple list</li>
           <li>Follow-up texts so quotes don't go quiet</li>
         </ul>
-        <p class="for">Best for: owners who are on the job all day.</p>
+        <div class="price"><span class="from">from</span>$150<small>per month</small></div>
       </article>
       <article class="pack star">
-        <div class="top"><span class="flag"><i></i>Care plan</span></div>
-        <h3>We look after it, you run the business</h3>
-        <div class="price">from $250 <small>/ month</small></div>
+        <div><p class="name">Care plan</p><h3>We look after it, you run the business</h3><p class="for">Best for: anyone who never wants to touch their website again.</p></div>
         <ul>
           <li>Hosting, security and backups</li>
           <li>Hourly checks on your domain, email and site, so we catch problems before your customers do</li>
@@ -302,7 +333,7 @@ footer img{height:96px;width:auto}
           <li>A short monthly report: visits, calls, leads</li>
           <li>Month to month, cancel any time</li>
         </ul>
-        <p class="for">Best for: anyone who never wants to touch their website again.</p>
+        <div class="price"><span class="from">from</span>$250<small>per month</small></div>
       </article>
     </div>
     <div class="extra">
@@ -315,8 +346,7 @@ footer img{height:96px;width:auto}
 <section class="band proof" id="proof">
   <div class="wrap">
     <div class="story">
-      <p class="kicker"><i></i>A real save</p>
-      <h2>Twelve days of lost email. Fixed in 40 minutes.</h2>
+            <h2>Twelve days of lost email. Fixed in 40 minutes.</h2>
       <p>A local contractor's customer emails had quietly stopped arriving. Quote requests, invoices, job questions: none of it was getting through for almost two weeks, and it wasn't obvious why.</p>
       <p><b>The cause wasn't the website or the inbox.</b> The domain registrar had put the domain on hold over an unverified contact email, and that hold switched off email for the whole domain.</p>
       <p><b>We traced it the same day,</b> walked the owner through the one verification step, and pointed email back to Google. The domain now sits on our hourly checks, so a problem like this would show up within the hour, not twelve days later.</p>
@@ -330,17 +360,15 @@ footer img{height:96px;width:auto}
     </ol>
   </div>
   <div class="wrap checks">
-    <div>
-      <h3>What we check on every care plan, every hour</h3>
-      <ul>
-        <li><b>Your domain</b>Registered, active and not on hold, with the renewal date watched.</li>
-        <li><b>Your email</b>Mail still routes to your inbox, so customer emails don't vanish.</li>
-        <li><b>Spam protection</b>SPF, DKIM and DMARC set up, so your emails land in inboxes, not junk.</li>
-        <li><b>Your website</b>Up, loading, and answering on the right address.</li>
-        <li><b>Your security lock</b>The HTTPS certificate is valid and not about to expire.</li>
-        <li><b>Your settings</b>DNS records match what they should be, so nothing changes without us noticing.</li>
-      </ul>
-    </div>
+    <h3>What we check on every care plan, every hour</h3>
+    <dl>
+        <div><dt>Your domain</dt><dd>Registered, active and not on hold, with the renewal date watched.</dd></div>
+        <div><dt>Your email</dt><dd>Mail still routes to your inbox, so customer emails don't vanish.</dd></div>
+        <div><dt>Spam protection</dt><dd>SPF, DKIM and DMARC set up, so your emails land in inboxes, not junk.</dd></div>
+        <div><dt>Your website</dt><dd>Up, loading, and answering on the right address.</dd></div>
+        <div><dt>Your security lock</dt><dd>The HTTPS certificate is valid and not about to expire.</dd></div>
+        <div><dt>Your settings</dt><dd>DNS records match what they should be, so nothing changes without us noticing.</dd></div>
+    </dl>
   </div>
 </section>
 
@@ -358,10 +386,10 @@ footer img{height:96px;width:auto}
   <div class="wrap">
     <h2>How it works</h2>
     <div class="row">
-      <div class="step"><p class="n">Step 1</p><h3>15-minute call</h3><p>You tell us about your business and what's not working. No pitch deck, no pressure.</p></div>
-      <div class="step"><p class="n">Step 2</p><h3>Clear plan and price</h3><p>A one-page plan with a fixed price and a launch date, so you know exactly what you're getting.</p></div>
-      <div class="step"><p class="n">Step 3</p><h3>We build it</h3><p>You send photos and a few answers. We write, design and set everything up, and you approve it before it goes live.</p></div>
-      <div class="step"><p class="n">Step 4</p><h3>Go live, keep climbing</h3><p>Your site and listing go live, and the care plan keeps them working while you run your business.</p></div>
+      <div class="step"><p class="n" aria-label="Step 1">1</p><h3>15-minute call</h3><p>You tell us about your business and what's not working. No pitch deck, no pressure.</p></div>
+      <div class="step"><p class="n" aria-label="Step 2">2</p><h3>Clear plan and price</h3><p>A one-page plan with a fixed price and a launch date, so you know exactly what you're getting.</p></div>
+      <div class="step"><p class="n" aria-label="Step 3">3</p><h3>We build it</h3><p>You send photos and a few answers. We write, design and set everything up, and you approve it before it goes live.</p></div>
+      <div class="step"><p class="n" aria-label="Step 4">4</p><h3>Go live, keep climbing</h3><p>Your site and listing go live, and the care plan keeps them working while you run your business.</p></div>
     </div>
   </div>
 </section>
@@ -453,6 +481,13 @@ footer img{height:96px;width:auto}
   // ====================================================
 
   const $ = s => document.querySelector(s);
+  document.documentElement.classList.add("js");
+  const t = $("#ticket");
+  if (t) {
+    const d = new Date(); d.setMinutes(0, 0, 0);
+    $("#lastCheck").textContent = d.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+    requestAnimationFrame(() => t.classList.add("run"));
+  }
   $("#yr").textContent = new Date().getFullYear();
 
   if (CONFIG.BOOKING_URL) {
