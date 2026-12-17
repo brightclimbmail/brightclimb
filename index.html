@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bright Climb</title>
-<meta name="claude:search" content="Marketing website for Bright Climb, a small agency that builds websites, Google visibility and missed-call text-back systems for local businesses. Visitors read the packages and prices, a short case study of a client email outage fixed in 40 minutes and the hourly checks on every care plan, then book a call, ask for a free health check or send a contact form. Black, white and orange poster style with the sun-and-mountain logo; the hero shows a sample hourly check ticket on an orange sun, and the packages read like a contractor price sheet.">
+<meta name="claude:search" content="Marketing website for Bright Climb, a small agency that builds websites, Google visibility and missed-call text-back systems for local businesses. Visitors read the packages and prices, a short case study of a client email outage fixed in 40 minutes and the hourly checks on every care plan, then book a call, ask for a free health check or send a contact form. Black, white and orange poster style with the sun-and-mountain logo; the hero shows a sample hourly check ticket with an orange offset shadow, and the packages read like a contractor price sheet.">
 <meta name="description" content="Websites, Google visibility and lead follow-up for local businesses. Clear packages, fast launch, and a real person to call. Book a free 15-minute call.">
 <link rel="canonical" href="https://brightclimb.com/">
 <link rel="icon" href="favicon.png" type="image/png">
@@ -72,9 +72,9 @@ nav .btn{min-height:46px;padding:10px 18px;font-size:17px}
 @media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
 
 /* the one bold move: an hourly check ticket sitting on the sun */
-.board{position:relative;isolation:isolate;padding:clamp(18px,3vw,36px) 0 0 clamp(18px,3vw,36px)}
-.board:before{content:"";position:absolute;z-index:-1;top:0;left:0;width:min(78%,360px);aspect-ratio:1;border-radius:50%;background:var(--org)}
-.ticket{background:var(--wht);color:var(--blk);border-radius:4px;box-shadow:14px 14px 0 #262626;max-width:470px;margin-left:auto}
+.board{position:relative}
+
+.ticket{background:var(--wht);color:var(--blk);border-radius:4px;box-shadow:14px 14px 0 var(--org);max-width:470px;margin-left:auto}
 .ticket header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:20px 24px 16px;border-bottom:3px solid var(--blk)}
 .ticket header b{font:850 22px/1.1 Archivo,sans-serif;font-stretch:118%}
 .ticket header span{font-size:15px;color:var(--gry);white-space:nowrap}
@@ -103,7 +103,7 @@ nav .btn{min-height:46px;padding:10px 18px;font-size:17px}
 .save{display:block;margin-top:26px;max-width:470px;margin-left:auto;font-size:17px;color:#E8E8E8;text-decoration:none}
 .save b{color:var(--org)}
 .save:hover span{text-decoration:underline;text-decoration-color:var(--org);text-underline-offset:4px}
-@media(max-width:900px){.ticket,.save{margin-left:0}.board:before{width:min(70%,300px)}}
+@media(max-width:900px){.ticket,.save{margin-left:0}.ticket{box-shadow:8px 8px 0 var(--org)}}
 
 /* problem ledger */
 .strip{background:var(--org);color:var(--blk);padding-block:clamp(44px,6vw,88px);padding-inline:max(5vw,18px)}
