@@ -1,0 +1,938 @@
+<!doctype html><html><head><meta charset=utf8><meta name="robots" content="noindex,nofollow"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>GBL Sales CRM</title>
+<meta name="claude:search" content="A sales CRM and management dashboard for a lighting and infrastructure products rep team. Track leads, bids, manufacturer lines, pricing, commission and profit, drag jobs across a pipeline board, and read a forecast of expected profit by month. Dark slate top bar with safety-orange accents, similar to a Salesforce or HubSpot pipeline.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: slate top bar with tabs over a dense, scannable work surface; safety orange from GBL's site is the one accent */
+:root{
+  --bg:#f7f8fa; --surface:#ffffff; --surface-2:#eaedf1; --line:#d8dde3; --fg:#1a2129; --muted:#5b6571;
+  --bar:#1D428A; --bar-fg:#dbe4f4; --bar-strong:#ffffff; --bar-active:#2a54a3;
+  --accent:#1D428A; --accent-ink:#1D428A; --accent-soft:#e7edf8; --on-accent:#ffffff;
+  --ok:#2b7d4f; --ok-soft:#e0f1e6; --warn:#9c6510; --warn-soft:#faefd8; --bad:#b9352a; --bad-soft:#f8e0dd; --info:#2c65a0; --info-soft:#e0eaf6;
+  --shadow:0 1px 2px rgba(20,30,40,.06),0 6px 18px rgba(20,30,40,.07);
+  --f-display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --f-body:"Barlow","Segoe UI",Helvetica,Arial,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root[data-theme="unused"]{
+  --bg:#0f1317; --surface:#161c22; --surface-2:#1e252d; --line:#2b343e; --fg:#e5e9ee; --muted:#97a1ac;
+  --bar:#0a0e12; --bar-fg:#9fabb7; --bar-strong:#ffffff; --bar-active:#1b2530;
+  --accent:#ee6a40; --accent-ink:#f38a64; --accent-soft:#3a2118; --on-accent:#1a0c06;
+  --ok:#5cc189; --ok-soft:#163224; --warn:#e5a948; --warn-soft:#382a13; --bad:#ef7468; --bad-soft:#3c1c19; --info:#72a9de; --info-soft:#152739;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 18px rgba(0,0,0,.25); color-scheme:dark}}
+:root[data-theme="unused-dark"]{
+  --bg:#0f1317; --surface:#161c22; --surface-2:#1e252d; --line:#2b343e; --fg:#e5e9ee; --muted:#97a1ac;
+  --bar:#0a0e12; --bar-fg:#9fabb7; --bar-strong:#ffffff; --bar-active:#1b2530;
+  --accent:#ee6a40; --accent-ink:#f38a64; --accent-soft:#3a2118; --on-accent:#1a0c06;
+  --ok:#5cc189; --ok-soft:#163224; --warn:#e5a948; --warn-soft:#382a13; --bad:#ef7468; --bad-soft:#3c1c19; --info:#72a9de; --info-soft:#152739;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 18px rgba(0,0,0,.25); color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:17px;line-height:1.5}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bar)}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bar);color:var(--bar-fg);border-bottom:4px solid #FFC72C}
+.top-in{max-width:1320px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;align-items:center;gap:18px;min-height:58px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;padding-block:8px}
+.mark{background:#FFC72C;color:#1D428A;font-family:var(--f-display);font-weight:700;font-size:17px;letter-spacing:.04em;padding:5px 8px;border-radius:5px;line-height:1}
+.brand b{display:block;font-family:var(--f-display);font-size:20px;letter-spacing:.02em;color:var(--bar-strong);line-height:1}
+.brand small{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.75;margin-top:2px}
+.tabs{display:flex;gap:2px;overflow-x:auto;flex:1;min-width:0;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}.viewas label{white-space:nowrap}
+.tabs a{color:var(--bar-fg);text-decoration:none;font-weight:600;font-size:16px;padding:19px 12px 16px;border-bottom:3px solid transparent;white-space:nowrap}
+.tabs a:hover{color:var(--bar-strong)}
+.tabs a[aria-current="page"]{color:var(--bar-strong);border-bottom-color:#FFC72C}
+.viewas{display:flex;align-items:center;gap:8px;font-size:13px;padding-block:8px}
+.viewas select{background:var(--bar-active);border:1px solid #5a7bbd;color:var(--bar-strong);border-radius:6px;padding:6px 8px;max-width:190px}
+.mode{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border:1px solid currentColor;border-radius:99px;padding:2px 8px;white-space:nowrap}
+.mode.live,.mode.local{color:#FFC72C}.mode.loading{color:var(--bar-fg)}
+main{max-width:1320px;margin:0 auto;padding-block:22px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:18px}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap}
+.head h1{font-family:var(--f-display);font-size:38px;line-height:1.05;margin:0;letter-spacing:.01em;text-wrap:balance}
+.head p{margin:4px 0 0;color:var(--muted);max-width:70ch}
+.eyebrow{font-family:var(--f-display);text-transform:uppercase;letter-spacing:.12em;font-size:13px;color:var(--accent-ink);font-weight:600}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;min-width:0}
+.panel-h{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.panel-h h2{font-family:var(--f-display);font-size:23px;margin:0;letter-spacing:.02em}
+.sub{color:var(--muted);font-size:14.5px}
+.pb{padding:16px}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g-main{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:13px 15px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.kpi .l{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.kpi .v{font-family:var(--f-display);font-size:36px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.1}
+.kpi .s{font-size:14px;color:var(--muted)}
+.kpi.hot{border-color:var(--accent);background:linear-gradient(0deg,var(--accent-soft),var(--surface) 75%)}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:13.5px;font-weight:600;padding:2px 8px;border-radius:99px;white-space:nowrap;line-height:1.5;background:var(--surface-2);color:var(--muted)}
+.chip.ok{background:var(--ok-soft);color:var(--ok)}.chip.warn{background:var(--warn-soft);color:var(--warn)}.chip.bad{background:var(--bad-soft);color:var(--bad)}.chip.info{background:var(--info-soft);color:var(--info)}.chip.acc{background:var(--accent-soft);color:var(--accent-ink)}
+.chips{display:flex;gap:4px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);padding:10px 16px;border-radius:8px;cursor:pointer;font-weight:600;font-size:15.5px;color:var(--fg);text-decoration:none;white-space:nowrap}
+.btn:hover{background:var(--surface-2)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn.primary:hover{filter:brightness(1.06)}
+.btn.danger{color:var(--bad);border-color:var(--bad)}
+.btn.sm{padding:5px 10px;font-size:13px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btns{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tbl{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15.5px}
+.ptbl thead th:nth-child(6),.ptbl tbody td:nth-child(6),.ptbl thead th:nth-child(8),.ptbl tbody td:nth-child(8),.ptbl thead th:nth-child(11),.ptbl tbody td:nth-child(11),.ptbl thead th:nth-child(12),.ptbl tbody td:nth-child(12),.ptbl tfoot td:nth-child(2),.ptbl tfoot td:nth-child(4),.ptbl tfoot td:nth-child(7){display:none}
+th{text-align:left;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap;background:var(--surface)}
+td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+tbody tr:last-child td{border-bottom:0}
+tfoot td{border-top:2px solid var(--fg);border-bottom:0;font-weight:700}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mono{font-family:var(--f-mono);font-size:12.5px}
+.muted{color:var(--muted)} .small{font-size:14.5px}
+.pos{color:var(--ok)} .neg{color:var(--bad)}
+tr.rowlink{cursor:pointer} tr.rowlink:hover td{background:var(--surface-2)}
+tr.rowlink b{font-weight:600}
+.clip{max-width:260px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.filters{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+.seg{display:flex;flex-wrap:wrap;gap:4px}
+.seg button{border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:5px 12px;font-size:13px;font-weight:600;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+label.f{display:flex;flex-direction:column;gap:5px;font-size:12.5px;font-weight:600;color:var(--muted);min-width:0}
+input[type=text],input[type=number],input[type=date],input[type=email],input[type=tel],input[type=search],select,textarea{background:var(--surface);border:1px solid var(--line);border-radius:7px;padding:7px 9px;width:100%;color:var(--fg);font-size:14px;min-width:0}
+textarea{resize:vertical;min-height:70px;line-height:1.45}
+.filters label.f{min-width:150px}
+.att{display:flex;flex-direction:column}
+.att-i{display:grid;grid-template-columns:4px minmax(0,1fr) auto;gap:12px;padding:11px 16px;border-bottom:1px solid var(--line);align-items:center;cursor:pointer}
+.att-i:hover{background:var(--surface-2)}
+.att-i:last-child{border-bottom:0}
+.att-i .bar{align-self:stretch;border-radius:2px}
+.att-i b{display:block;font-weight:600;font-size:16.5px}
+.att-i span{font-size:14.5px;color:var(--muted)}
+.feed{display:flex;flex-direction:column}
+.feed-i{padding:11px 16px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:3px;cursor:pointer}
+.feed-i:hover{background:var(--surface-2)}
+.feed-i:last-child{border-bottom:0}
+.feed-i .meta{font-size:12.5px;color:var(--muted)}
+.feed-i b{font-weight:600}
+.bars{display:flex;flex-direction:column;gap:8px}
+.bar-row{display:grid;grid-template-columns:92px minmax(0,1fr) 92px;gap:10px;align-items:center;font-size:13px}
+.bar-track{height:14px;background:var(--surface-2);border-radius:3px;overflow:hidden}
+.bar-fill{height:100%;background:var(--accent);border-radius:3px}
+.bar-row .num{font-family:var(--f-mono);font-size:12px}
+.banner{border-radius:8px;padding:10px 14px;font-size:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between;background:var(--info-soft);color:var(--fg);border:1px solid var(--line)}
+.banner.warn{background:var(--warn-soft)} .banner.bad{background:var(--bad-soft)}
+.spin{width:14px;height:14px;border:2px solid var(--line);border-top-color:var(--accent);border-radius:50%;animation:sp 1s linear infinite;display:inline-block;vertical-align:-2px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.empty{padding:28px 16px;text-align:center;color:var(--muted);font-size:14px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.empty h2{font-family:var(--f-display);color:var(--fg);font-size:24px;margin:0}
+/* drawer */
+.scrim{position:fixed;inset:0;background:rgba(8,12,16,.45);z-index:40}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(880px,100%);background:var(--bg);z-index:41;overflow-y:auto;border-left:1px solid var(--line);
+  padding-top:calc(16px + env(safe-area-inset-top,0px));padding-bottom:calc(28px + env(safe-area-inset-bottom,0px));padding-left:20px;padding-right:max(20px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:14px}
+.drawer h2{font-family:var(--f-display);font-size:26px;margin:0;line-height:1.1}
+.dh{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.sec{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.sec-t{font-family:var(--f-display);font-size:15px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0}
+.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.qc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:6px;margin-top:6px}
+.lines td{padding:6px 5px;vertical-align:middle}
+.lines input,.lines select{padding:5px 6px;font-size:13px}
+.lines .w-num{width:84px}.lines .w-qty{width:64px}.lines .w-lead{width:58px}
+.lines .calc{font-family:var(--f-mono);font-size:12px;text-align:right;white-space:nowrap}
+.totals{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.tot{background:var(--surface-2);border-radius:8px;padding:9px 11px;display:flex;flex-direction:column;gap:1px}
+.tot .l{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.tot .v{font-family:var(--f-display);font-size:22px;font-weight:600;font-variant-numeric:tabular-nums}
+.tot.big{background:var(--accent-soft)} .tot.big .v{color:var(--accent-ink)}
+.act{display:flex;flex-direction:column;gap:0}
+.act-i{padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+.act-i:last-child{border-bottom:0}
+.act-i .meta{font-size:12px;color:var(--muted)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:8px;font-weight:600;font-size:14px;z-index:60;box-shadow:var(--shadow);max-width:calc(100% - 32px)}
+.foot{color:var(--muted);font-size:12px;text-align:center;padding-top:6px}
+.demo-tag{font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-ink);border:1px dashed var(--accent);border-radius:4px;padding:0 5px;margin-left:6px;vertical-align:1px}
+@media (max-width:1100px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:900px){.g2,.g-main{grid-template-columns:minmax(0,1fr)}.viewas{width:100%}.tabs{order:3;flex-basis:100%}.tabs a{padding:10px 10px 9px}}
+@media (max-width:560px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.head h1{font-size:27px}.bar-row{grid-template-columns:76px minmax(0,1fr) 72px}}
+@media (prefers-reduced-motion:reduce){.spin{animation:none}}
+.brief{background:var(--surface);color:var(--fg);border:1px solid var(--line);border-left:6px solid #FFC72C;box-shadow:var(--shadow);border-radius:12px;padding:18px 22px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center}
+.brief h2{font-family:var(--f-display);font-size:34px;margin:0 0 8px;color:var(--fg);line-height:1.05}
+.brief ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;font-size:17.5px}
+.brief li b{color:var(--fg)}.brief .acc{color:var(--accent-ink);font-weight:600}
+.goal{min-width:210px;text-align:right}
+.goal .v{font-family:var(--f-display);font-size:40px;font-weight:600;color:var(--accent-ink);line-height:1}
+.goal .track{height:8px;background:var(--surface-2);border-radius:4px;margin-top:8px;overflow:hidden}
+.goal .fill{height:100%;background:#FFC72C}
+.board{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(232px,1fr);gap:10px;overflow-x:auto;padding-bottom:8px}
+.col{background:var(--surface-2);border-radius:10px;padding:8px;display:flex;flex-direction:column;gap:8px;min-height:260px}
+.col.over{outline:2px dashed var(--accent);outline-offset:-2px}
+.col-h{display:flex;justify-content:space-between;align-items:baseline;gap:6px;padding:4px 4px 2px;font-family:var(--f-display);font-size:17px;font-weight:600}
+.col-h span{font-family:var(--f-body);font-size:12px;color:var(--muted);font-weight:600;white-space:nowrap}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px;cursor:grab;display:flex;flex-direction:column;gap:5px}
+.card:hover{border-color:var(--accent)}.card.dragging{opacity:.4}
+.card b{font-size:14px;font-weight:600;line-height:1.25}
+.card .row{display:flex;justify-content:space-between;gap:6px;font-size:12.5px;color:var(--muted)}
+.card .money{font-family:var(--f-mono);font-size:12.5px;color:var(--fg)}
+.flag{font-size:12px;font-weight:700;color:var(--bad)}
+.vbars{display:flex;align-items:flex-end;gap:10px;height:200px}
+.vb{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end;min-width:0}
+.vstk{width:100%;max-width:60px;display:flex;flex-direction:column-reverse;border-radius:4px 4px 0 0;overflow:hidden}
+.vstk .s1{background:var(--accent)}.vstk .s2{background:var(--accent-soft);border:1px solid var(--accent)}
+.vb .lbl{font-size:13px;color:var(--muted)}.vb .val{font-family:var(--f-mono);font-size:12px}
+.legend{display:flex;gap:14px;font-size:12.5px;color:var(--muted);flex-wrap:wrap}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+@media (max-width:700px){.brief{grid-template-columns:minmax(0,1fr)}.goal{text-align:left}}
+</style>
+
+<header class="top"><div class="top-in">
+  <div class="brand"><span class="mark">GBL</span><div><b>Sales CRM</b><small>GBL Infrastructure Solutions · CA · NV</small></div></div>
+  <nav class="tabs" id="tabs" aria-label="Sections"></nav>
+  <div class="viewas" id="viewas"></div>
+</div></header>
+<main id="view"></main>
+<div id="layer"></div>
+
+<script>
+(function(){
+"use strict";
+/* ---------- helpers ---------- */
+const $=(s,r=document)=>r.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const DAY=864e5;
+const iso=dt=>{const z=new Date(dt.getTime()-dt.getTimezoneOffset()*6e4);return z.toISOString().slice(0,10)};
+const addDays=n=>iso(new Date(Date.now()+n*DAY));
+const bidDay=n=>{const d=new Date(Date.now()+n*DAY);d.setHours(12,0,0,0);for(let i=0;i<14;i++){const w=d.getDay(),m=d.getMonth(),dd=d.getDate(),hol=(m===11&&(dd===24||dd===25||dd===31))||(m===0&&dd===1)||(m===10&&dd>=25&&dd<=28);if(w>=2&&w<=4&&!hol)break;d.setDate(d.getDate()+(n<0?-1:1))}return iso(d)};
+const midnight=()=>{const t=new Date();t.setHours(0,0,0,0);return t};
+const daysUntil=s=>{if(!s)return null;const [y,m,d]=String(s).split("-").map(Number);if(!y)return null;return Math.round((new Date(y,m-1,d)-midnight())/DAY)};
+const fdate=s=>{if(!s)return "—";const [y,m,d]=String(s).split("-").map(Number);if(!y)return "—";return new Date(y,m-1,d).toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"})};
+const ago=ms=>{if(!ms)return "never";const diff=Date.now()-ms;const dd=Math.floor(diff/DAY);if(dd<=0){const h=Math.floor(diff/36e5);return h<1?"just now":h+"h ago"}return dd===1?"yesterday":dd+" days ago"};
+const relDays=n=>n==null?"":n===0?"today":n>0?`in ${n} day${n===1?"":"s"}`:`${-n} day${n===-1?"":"s"} ago`;
+const money=n=>(n<0?"-$":"$")+Math.abs(Math.round(n||0)).toLocaleString("en-US");
+const kmoney=n=>{n=n||0;const a=Math.abs(n),s=n<0?"-":"";return a>=1e6?s+"$"+(a/1e6).toFixed(2)+"M":a>=1e4?s+"$"+Math.round(a/1e3)+"K":money(n)};
+const pct=x=>isFinite(x)?(x*100).toFixed(1)+"%":"—";
+const num=v=>{const n=parseFloat(String(v??"").replace(/[$,]/g,""));return isFinite(n)?n:0};
+const LS={get(k){try{return JSON.parse(localStorage.getItem("gblcrm:"+k))}catch(e){return null}},set(k,v){try{localStorage.setItem("gblcrm:"+k,JSON.stringify(v))}catch(e){}}};
+function toast(msg){document.querySelectorAll(".toast").forEach(x=>x.remove());const t=document.createElement("div");t.className="toast";t.setAttribute("role","status");t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),3200)}
+
+/* ---------- constants ---------- */
+const STAGES=["Lead","Design","Spec'd","Bidding","Awarded","Ordered","Shipped","Won","Lost"];
+const STAGE_LBL={"Lead":"New lead","Design":"In design","Spec'd":"Spec'd","Bidding":"Bidding","Awarded":"Awarded","Ordered":"Ordered","Shipped":"Shipped","Won":"Closed – won","Lost":"Closed – lost"};
+const STAGE_CHIP={"Lead":"","Design":"info","Spec'd":"info","Bidding":"warn","Awarded":"acc","Ordered":"acc","Shipped":"acc","Won":"ok","Lost":"bad"};
+const GROUPS={open:{l:"Open",s:["Lead","Design","Spec'd","Bidding","Awarded","Ordered","Shipped"]},leads:{l:"New leads",s:["Lead"]},active:{l:"Current projects",s:["Design","Spec'd","Bidding","Awarded","Ordered","Shipped"]},bidding:{l:"Bidding",s:["Bidding"]},won:{l:"Won",s:["Won"]},lost:{l:"Lost",s:["Lost"]},all:{l:"All",s:STAGES}};
+const ROLES={owner:"Agency / owner",designer:"Design / engineer",contractor:"Contractor",distributor:"Distributor"};
+const CONTACT_ROLES=["Agency / owner","Design / engineer","Contractor","Distributor","Manufacturer"];
+const AGENCY_KINDS=["City","County","State DOT","Federal","Transit / district","Private owner","Other"];
+const REGIONS=["Northern CA","Bay Area","Central Valley","Northern NV","Other"];
+const PROB={"Lead":.1,"Design":.2,"Spec'd":.4,"Bidding":.5,"Awarded":.85,"Ordered":.95,"Shipped":1,"Won":1,"Lost":0};
+const SPECS=["GBL basis of design","GBL approved equal","Open spec","Competitor spec'd"];
+const DEFAULT_SETTINGS={reps:[],manufacturers:["Valmont","StressCrete","King Luminaire","Cree Lighting","GridShift","ClearWorld","Spartan Sports Lighting","Amerlux","Lumecon","Schréder","VISCO","Whatley","Shakespeare","Zuma Lighting","Armor Guard","Evluma","Liveable Cities","EOI","Ligman"],productTypes:["Roadway lighting","Decorative / post-top","Solar lighting","Sports lighting","Bollards / pathway","Steel poles","Concrete poles","Fiberglass / composite poles","Signal structures","Traffic signals","EV charging","Controls / sensors","Anti-theft / security","Architectural","Area / site lighting","Tunnel lighting","Cast-iron poles","LED retrofit kits","Other"],commissionRate:10,ownerName:"",annualGoal:0};
+
+/* ---------- state ---------- */
+const S={mode:"loading",demo:false,cache:{},agencies:{},contacts:{},projects:{},updates:[],settings:null,loaded:{},ready:false,slow:false,err:null,canWrite:true,
+  viewAs:LS.get("viewAs")||"",f:{group:"open",rep:null,agency:"",mfr:"",q:"",sort:"bid"},cf:{role:"",agency:"",q:""},aq:""};
+let DB=null,DL=null,timer=null;
+const settings=()=>{const s={...DEFAULT_SETTINGS,...(S.settings||{})};["reps","manufacturers","productTypes"].forEach(k=>{if(!Array.isArray(s[k]))s[k]=DEFAULT_SETTINGS[k]});return s};
+const P=()=>Object.values(S.projects);
+const isOpen=p=>!["Won","Lost"].includes(p.stage);
+const byName=(a,b)=>String(a.name||"").localeCompare(String(b.name||""));
+const agencyName=id=>S.agencies[id]?.name||"";
+const contactName=id=>S.contacts[id]?.name||"";
+const strip=o=>{const {id,...rest}=o;return rest};
+function fin(p){const r=num(settings().commissionRate)/100;let m=0,c=0,lead=0;(p.lines||[]).forEach(l=>{const q=num(l.qty);m+=q*num(l.mfrUnit);c+=q*num(l.gblUnit);lead=Math.max(lead,num(l.leadWeeks))});const over=c-m,com=m*r;return {mfr:m,cust:c,over,com,profit:over+com,margin:c?over/c:0,lead}}
+function lineFin(l){const r=num(settings().commissionRate)/100,q=num(l.qty),m=q*num(l.mfrUnit),c=q*num(l.gblUnit);return {m,c,over:c-m,com:m*r,profit:c-m+m*r}}
+const wfin=p=>{const f=fin(p),w=PROB[p.stage]??0;return {cust:f.cust*w,profit:f.profit*w}};
+const closedAt=p=>p.closeDate||(p.updatedAt?iso(new Date(p.updatedAt)):"");
+const in12=p=>(daysUntil(closedAt(p))??-999)>=-365;
+function payDays(p){if(p.stage==="Shipped")return 12;const b=daysUntil(p.bidDate),pre=["Lead","Design","Spec'd","Bidding"].includes(p.stage);return Math.max(0,b??60)+(pre?21:0)+(p.stage==="Shipped"?0:fin(p).lead*7)+30}
+const repsAll=()=>{const s=new Set(settings().reps);P().forEach(p=>{if(p.rep)s.add(p.rep)});return [...s].filter(Boolean)};
+
+/* ---------- data layer ---------- */
+function newId(col){try{if(DB)return DB.collection(col).doc().id}catch(e){}return "x"+Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
+function writeErr(e){const c=e&&e.code;
+  if(c==="invalid_argument"){S.canWrite=false;toast("You can view this CRM but not change it. Ask the owner for Contributor access.");schedule()}
+  else if(c==="quota_exceeded")toast("The CRM database is full. Delete old updates or closed projects, then try again.");
+  else if(c==="revoked")toast("Your access to this CRM changed. Reload the page.");
+  else toast("Couldn't save. Check your connection and try again.")}
+function localApply(col,id,data,merge){
+  if(col==="updates"){const old=S.updates.find(u=>u.id===id);S.updates=S.updates.filter(u=>u.id!==id);if(data)S.updates.push({id,...(merge&&old?old:{}),...data});S.updates.sort((a,b)=>(b.at||0)-(a.at||0))}
+  else if(col==="settings"){S.settings=data?{...(merge?S.settings||{}:{}),...data}:null}
+  else{if(data)S[col][id]={id,...(merge?S[col][id]||{}:{}),...data};else delete S[col][id]}
+  schedule();
+}
+async function put(col,id,data){if(S.mode==="local"||S.demo){localApply(col,id,data);return true}try{await DB.collection(col).doc(id).set(data);return true}catch(e){writeErr(e);return false}}
+async function patch(col,id,data){if(S.mode==="local"||S.demo){localApply(col,id,data,true);return true}try{await DB.collection(col).doc(id).update(data);return true}catch(e){writeErr(e);return false}}
+async function del(col,id){if(S.mode==="local"||S.demo){localApply(col,id,null);return true}try{await DB.collection(col).doc(id).delete();return true}catch(e){writeErr(e);return false}}
+const realData=c=>Object.keys(c.projects||{}).length||Object.keys(c.agencies||{}).length;
+function snap(k,v){S.cache[k]=v;if(!S.demo){S[k]=v;return}if(realData(S.cache))exitDemo()}
+function enterDemo(){const D=demoData();S.demo=true;S.settings=D.settings;S.agencies={};S.contacts={};S.projects={};D.agencies.forEach(x=>S.agencies[x.id]=x);D.contacts.forEach(x=>S.contacts[x.id]=x);D.projects.forEach(x=>S.projects[x.id]=x);S.updates=D.updates.slice().sort((a,b)=>b.at-a.at)}
+function exitDemo(){S.demo=false;const c=S.cache;S.agencies=c.agencies||{};S.contacts=c.contacts||{};S.projects=c.projects||{};S.updates=c.updates||[];S.settings=c.settings??null;closeDrawer();schedule()}
+function loaded(k){S.loaded[k]=true;if(!S.ready&&["a","c","p","u","s"].every(x=>S.loaded[x])){S.ready=true;S.slow=false;clearTimeout(timer);if(!realData(S.cache)&&!LS.get("real"))enterDemo()}schedule()}
+function onErr(e){S.err=(e&&e.code)||"unavailable";clearTimeout(timer);S.slow=false;schedule()}
+const toMap=snap=>Object.fromEntries(snap.docs.map(d=>[d.id,{id:d.id,...d.data()}]));
+function subscribe(){
+  timer=setTimeout(()=>{if(!S.ready){S.slow=true;schedule()}},10000);
+  DB.collection("agencies").onSnapshot(s=>{snap("agencies",toMap(s));loaded("a")},onErr);
+  DB.collection("contacts").onSnapshot(s=>{snap("contacts",toMap(s));loaded("c")},onErr);
+  DB.collection("projects").onSnapshot(s=>{snap("projects",toMap(s));loaded("p")},onErr);
+  DB.collection("updates").orderBy("at","desc").limit(500).onSnapshot(s=>{snap("updates",s.docs.map(d=>({id:d.id,...d.data()})));loaded("u")},onErr);
+  DB.doc("settings/main").onSnapshot(d=>{snap("settings",d.exists?d.data():null);loaded("s")},onErr);
+}
+function startLocal(){S.mode="local";const D=demoData();S.settings=D.settings;D.agencies.forEach(x=>S.agencies[x.id]=x);D.contacts.forEach(x=>S.contacts[x.id]=x);D.projects.forEach(x=>S.projects[x.id]=x);S.updates=D.updates.slice().sort((a,b)=>b.at-a.at);S.ready=true;render()}
+async function boot(){
+  render();
+  if(!window.claude||!window.claude.use){startLocal();return}
+  let db=null;try{db=await window.claude.use("db")}catch(e){db=null}
+  if(!db){startLocal();return}
+  DB=db;S.mode="live";subscribe();render();
+  window.claude.use("user").then(async u=>{if(!u)return;try{const w=await u.can("data.write");if(w===false){S.canWrite=false;schedule()}}catch(e){}}).catch(()=>{});
+  window.claude.use("downloads").then(x=>{DL=x;schedule()}).catch(()=>{});
+}
+
+/* ---------- demo data (loaded only on request; every record is marked demo) ---------- */
+function demoData(){
+  const now=Date.now(),T=n=>now+n*DAY;
+  const reps=["David Deane","Mark Manzo","John Parlog"];
+  const ag=(id,name,kind,region)=>({id:"demo-a-"+id,name,kind,region,notes:"",sample:true,createdAt:T(-200)});
+  const agencies=[ag("sparks","City of Sparks","City","Northern NV"),ag("placer","Placer County","County","Northern CA"),ag("fresno","City of Fresno","City","Northern CA"),ag("ndot","NDOT District 2","State DOT","Northern NV"),ag("stockton","City of Stockton","City","Northern CA"),ag("washoe","Washoe County","County","Northern NV"),ag("elkgrove","City of Elk Grove","City","Northern CA"),ag("saccounty","Sacramento County","County","Northern CA"),ag("reno","City of Reno","City","Northern NV"),ag("roseville","City of Roseville","City","Northern CA"),ag("chico","City of Chico","City","Northern CA"),ag("caltrans3","Caltrans District 3","State DOT","Northern CA"),ag("sacrt","Sacramento Regional Transit","Transit / district","Northern CA"),ag("sacramento","City of Sacramento","City","Northern CA"),ag("davis","City of Davis","City","Northern CA"),ag("modesto","City of Modesto","City","Northern CA"),ag("slt","City of South Lake Tahoe","City","Northern CA")];
+  const ct=(id,name,title,org,role,agency,touch)=>({id:"demo-c-"+id,name,title,org,role,agencyId:agency?"demo-a-"+agency:"",email:id+"@example.com",phone:"(555) 010-"+String(1000+id.length*37).slice(-4),notes:"",lastTouch:touch!=null?addDays(touch):"",sample:true,createdAt:T(-150)});
+  const contacts=[
+    ct("rduarte","Ray Duarte","Parks Project Manager","City of Sparks","Agency / owner","sparks",-9),
+    ct("pnandakumar","Priya Nandakumar, PE","Project Engineer","Sierra Civil Partners","Design / engineer","",-12),
+    ct("mtorres","Mike Torres","Estimator","Granite Peak Electric","Contractor","",-3),
+    ct("mellison","Mark Ellison","Inside Sales","Capital Valley Electric Supply","Distributor","",-1),
+    ct("ghartley","Glen Hartley","Senior Civil Engineer","Placer County DPW","Agency / owner","placer",-15),
+    ct("mbell","Marcus Bell, PE","Principal","Delta Traffic Engineering","Design / engineer","",-58),
+    ct("abeltran","Ana Beltrán","Capital Projects Manager","City of Fresno","Agency / owner","fresno",-30),
+    ct("eortiz","Elena Ortiz","Lighting Designer","Valley Transportation Design","Design / engineer","",-6),
+    ct("cibsen","Carl Ibsen","District Lighting Engineer","NDOT District 2","Agency / owner","ndot",-20),
+    ct("druiz","Dana Ruiz","Project Manager","Desert Line Electric","Contractor","",-18),
+    ct("lpark","Lena Park","Estimating","High Desert Electric Supply","Distributor","",-5),
+    ct("opratt","Owen Pratt, PLA","Landscape Architect","Harbor & Field Landscape Architects","Design / engineer","",-3),
+    ct("mcortez","Mia Cortez","Waterfront Program Manager","City of Stockton","Agency / owner","stockton",-25),
+    ct("dwhitmore","Dana Whitmore","Parks Director","Washoe County","Agency / owner","washoe",-10),
+    ct("swhitfield","Sam Whitfield","Public Works Engineer","City of Elk Grove","Agency / owner","elkgrove",-20),
+    ct("kmoss","Kara Moss","IT Innovation Lead","City of Reno","Agency / owner","reno",-14),
+    ct("jnguyen","Jenny Nguyen, PE","Electrical Design Lead","Riverbend Engineering","Design / engineer","",-4),
+    ct("bkowalski","Brian Kowalski","Chief Estimator","Northstate Signal & Light","Contractor","",-7),
+    ct("rsingh","Raj Singh","Transportation Engineer","Caltrans District 3","Agency / owner","caltrans3",-21),
+    ct("tgreene","Tasha Greene","Facilities Project Manager","Sacramento Regional Transit","Agency / owner","sacrt",-8),
+    ct("hlong","Hank Long","Branch Manager","Valley Electrical Wholesale","Distributor","",-2),
+    ct("cmoreno","Carla Moreno","Assistant City Engineer","City of Davis","Agency / owner","davis",-13),
+    ct("pchen","Paul Chen","Street Lighting Supervisor","City of Sacramento","Agency / owner","sacramento",-5),
+  ];
+  const L=(mfr,productType,desc,qty,mfrUnit,gblUnit,leadWeeks)=>({id:"l"+Math.random().toString(36).slice(2,7),mfr,productType,desc,qty,mfrUnit,gblUnit,leadWeeks});
+  const pj=(id,name,agency,rep,stage,bid,c,lines,next,nextIn,upd,last,extra)=>({id:"demo-p-"+id,name,agencyId:"demo-a-"+agency,rep,stage,bidDate:bid==null?"":bidDay(bid),contacts:Object.fromEntries(Object.entries(c).map(([k,v])=>[k,"demo-c-"+v])),lines,nextStep:next,nextDate:nextIn==null?"":addDays(nextIn),notes:"",lastUpdate:last,updatedAt:T(upd),createdAt:T(upd-40),sample:true,...(extra||{})});
+  const projects=[
+    pj("sparks","Sparks Marina Path Solar Lighting","sparks",reps[0],"Bidding",6,{owner:"rduarte",designer:"pnandakumar",contractor:"mtorres",distributor:"mellison"},[L("GridShift","Solar lighting","Integrated solar streetlight, 60W, amber",38,4650,5180,8),L("Whatley","Fiberglass / composite poles","Composite pole, 20 ft, direct burial",38,1420,1610,7)],"Send quotes to all 3 distributors",1,-1,"Three distributors asked for pricing. Quoting tomorrow."),
+    pj("placer","Auburn Folsom Rd Signal Modification","placer",reps[1],"Spec'd",34,{owner:"ghartley",designer:"mbell"},[L("Valmont","Signal structures","Steel signal pole, 40 ft mast arm",8,11800,12950,12),L("EOI","Traffic signals","LED traffic signal modules",48,165,189,4)],"Chase Valmont shop drawings",5,-20,"Valmont named in the spec with approved-equal."),
+    pj("fresno","Downtown Streetscape Phase 2","fresno",reps[2],"Design",120,{owner:"abeltran",designer:"eortiz"},[L("King Luminaire","Decorative / post-top","Decorative LED post-top, 4000K, Type V",64,2380,2690,8),L("VISCO","Cast-iron poles","Historic cast-iron pole, 14 ft, fluted",64,2240,2520,12)],"Send photometric layout to Elena",4,-3,"90% plans due next month. Photometrics in progress."),
+    pj("ndot","US-395 Carson City Lighting Retrofit","ndot",reps[0],"Awarded",-18,{owner:"cibsen",contractor:"druiz",distributor:"lpark"},[L("Cree Lighting","Roadway lighting","LED roadway cobrahead, 7-pin",210,385,432,6)],"Confirm PO from High Desert",-1,-4,"Desert Line won. Waiting on the distributor PO."),
+    pj("stockton","Waterfront Promenade","stockton",reps[2],"Design",95,{owner:"mcortez",designer:"opratt"},[L("Ligman","Bollards / pathway","Architectural LED bollard, 3000K",46,1240,1395,8),L("Shakespeare","Fiberglass / composite poles","Composite pole, 16 ft, marine grade",18,1680,1880,10)],"Present proposal package to Owen",6,-2,"Proposal package ready. Meeting Owen next week."),
+    pj("washoe","Galena Creek Park Sports Field","washoe",reps[1],"Lead",200,{owner:"dwhitmore"},[L("Spartan Sports Lighting","Sports lighting","Field lighting package, 4 poles",1,168000,182000,12)],"Find out who is designing the lighting",3,-9,"Parks director asked for a budget number."),
+    pj("elkgrove","Copper Theft Hardening Program","elkgrove",reps[1],"Bidding",11,{owner:"swhitfield"},[L("Armor Guard","Anti-theft / security","Locking hand hole cover",400,118,139,4)],"Call bidding contractors",2,-16,"Bids in two weeks. No distributor RFQs yet."),
+    pj("saccounty","Parkway Regional Park Solar","saccounty",reps[0],"Ordered",-46,{distributor:"mellison"},[L("ClearWorld","Solar lighting","Solar smart pole, 16 ft",22,7900,8650,10)],"Confirm ship date with ClearWorld",8,-6,"Ordered through Capital Valley. Ship date pending."),
+    pj("reno","Smart Streetlight Sensor Pilot","reno",reps[0],"Lead",160,{owner:"kmoss"},[L("Liveable Cities","Controls / sensors","Streetlight node and sensor package",150,410,465,8)],"",null,-11,"IT is exploring traffic and air-quality sensing."),
+    pj("roseville","Junction Blvd Signal Upgrade","roseville",reps[1],"Won",-140,{designer:"mbell",distributor:"mellison"},[L("Valmont","Signal structures","Mast arm signal pole, 35 ft arm",12,10400,11300,12)],"Ask the City what's next in the capital plan",30,-30,"Delivered and paid."),
+    pj("chico","Chico Neighborhood LED Retrofit","chico",reps[0],"Lost",-70,{designer:"mbell",distributor:"mellison"},[L("Evluma","Roadway lighting","LED retrofit lamp, post-top, 3000K",340,96,112,5)],"",null,-25,"Substituted with a competitor at bid.",{lostReason:"Substituted with a competitor at bid"}),
+    pj("sr99","SR-99 Interchange Lighting","caltrans3",reps[1],"Bidding",9,{owner:"rsingh",designer:"jnguyen",contractor:"bkowalski"},[L("Valmont","Steel poles","Steel pole, 40 ft, 15 ft mast arm",46,3850,4290,14),L("Cree Lighting","Roadway lighting","LED roadway luminaire, 7-pin, Type III",92,410,465,6)],"Get pricing to Northstate and two more bidders",1,-2,"Caltrans kept our Valmont pole as basis of design.",{spec:"GBL basis of design"}),
+    pj("sacrt","Light Rail Platform Lighting Upgrade","sacrt",reps[0],"Spec'd",41,{owner:"tgreene",designer:"jnguyen"},[L("Ligman","Decorative / post-top","Canopy and platform LED fixture, 3000K",120,980,1105,8),L("Lumecon","Controls / sensors","Networked lighting controls package",1,38000,42500,6)],"Walk the platforms with Tasha",3,-5,"Approved-equal accepted. Walkthrough next week.",{spec:"GBL approved equal"}),
+    pj("sacpoles","Citywide Streetlight Pole Replacement FY27","sacramento",reps[1],"Design",75,{owner:"pchen",designer:"eortiz"},[L("StressCrete","Concrete poles","Concrete pole, 30 ft, direct burial",180,1650,1850,12),L("Armor Guard","Anti-theft / security","Locking hand hole cover",180,118,139,4),L("Zuma Lighting","LED retrofit kits","LED retrofit kit for existing heads",180,240,275,6)],"Send StressCrete samples to Paul",7,-4,"Paul wants a concrete vs steel life-cycle comparison.",{spec:"Open spec"}),
+    pj("davis","Downtown Davis Pedestrian Lighting","davis",reps[2],"Bidding",4,{owner:"cmoreno",designer:"opratt",contractor:"mtorres",distributor:"hlong"},[L("King Luminaire","Decorative / post-top","Decorative LED post-top, acorn, 3000K",52,2650,2990,9)],"Get approved-equal submittal in before bid",-1,-6,"Plans name a competitor. Submittal drafted, not sent.",{spec:"Competitor spec'd"}),
+    pj("modesto","Tuolumne River Trail Solar Lighting","modesto",reps[2],"Lead",140,{},[L("GridShift","Solar lighting","Integrated solar pathway light, 40W",60,4500,5050,8)],"",null,-19,"Heard about it at the APWA chapter lunch."),
+    pj("slt","Lake Tahoe Blvd Bike Path Lighting","slt",reps[0],"Design",60,{designer:"pnandakumar"},[L("Whatley","Fiberglass / composite poles","Composite pole, 14 ft, snow-load rated",30,1750,1960,10),L("Ligman","Bollards / pathway","Dark-sky LED bollard, 2700K",40,1180,1340,8)],"Send dark-sky photometrics to Priya",5,-3,"Dark-sky rules drive the fixture choice.",{spec:"GBL basis of design"}),
+    pj("rosevev","Civic Center Plaza Architectural Lighting","roseville",reps[0],"Spec'd",27,{designer:"mbell",distributor:"mellison"},[L("Amerlux","Architectural","Architectural LED area luminaire, 3000K",48,1450,1640,9)],"Send photometric simulation to Marcus",6,-8,"Marcus specified Amerlux as basis of design.",{spec:"GBL basis of design"}),
+    pj("renova","Virginia St Corridor Bollards","reno",reps[0],"Shipped",-70,{owner:"kmoss",distributor:"lpark"},[L("Ligman","Bollards / pathway","Architectural LED bollard, 3000K",88,1210,1370,8)],"Confirm delivery and send final invoice",2,-1,"Delivered to the yard Friday. Invoice goes out this week.",{spec:"GBL basis of design"}),
+    pj("placerpark","Hidden Falls Trailhead Lighting","placer",reps[1],"Shipped",-60,{owner:"ghartley",distributor:"mellison"},[L("GridShift","Solar lighting","Integrated solar area light, 60W",34,4550,5120,8)],"Collect signed delivery ticket",3,-2,"Shipped complete. Waiting on the signed ticket.",{spec:"GBL basis of design"}),
+    pj("folsomblvd","Folsom Blvd Streetlight Retrofit","saccounty",reps[0],"Won",-300,{distributor:"mellison"},[L("Cree Lighting","Roadway lighting","LED roadway luminaire, 7-pin",520,365,410,6)],"",null,-270,"Delivered and paid."),
+    pj("renomid","Midtown Decorative Lighting","reno",reps[0],"Won",-230,{owner:"kmoss",distributor:"lpark"},[L("King Luminaire","Decorative / post-top","Decorative LED post-top",70,2550,2860,8),L("StressCrete","Concrete poles","Decorative concrete pole, 14 ft",70,1900,2120,10)],"",null,-200,"Delivered and paid."),
+    pj("egsignal","Laguna Blvd Signal Pole Package","elkgrove",reps[1],"Won",-180,{owner:"swhitfield",distributor:"mellison"},[L("Valmont","Signal structures","Mast arm signal pole, 40 ft arm",10,11200,12350,12)],"",null,-160,"Delivered and paid."),
+    pj("washoe3","Sports Complex Field 3 Lighting","washoe",reps[1],"Won",-105,{owner:"dwhitmore"},[L("Spartan Sports Lighting","Sports lighting","Field lighting package, 6 poles",1,152000,166000,12)],"",null,-85,"Shipped. Final invoice out."),
+    pj("stkbollard","Downtown Bollard Package","stockton",reps[2],"Won",-75,{owner:"mcortez",designer:"opratt"},[L("Ligman","Bollards / pathway","Architectural LED bollard",64,1180,1340,8)],"",null,-55,"Ordered through Capital Valley."),
+    pj("sparksind","Industrial Way Solar Lighting","sparks",reps[0],"Won",-40,{owner:"rduarte",contractor:"mtorres"},[L("GridShift","Solar lighting","Integrated solar streetlight, 60W",26,4600,5150,8)],"",null,-20,"Won. Ships in 8 weeks."),
+    pj("hwy49","Hwy 49 Roadway Lighting","placer",reps[1],"Won",-200,{owner:"ghartley",distributor:"mellison"},[L("Cree Lighting","Roadway lighting","LED roadway luminaire, Type II",160,395,445,6),L("Valmont","Steel poles","Steel pole, 35 ft, davit arm",160,2100,2350,12)],"",null,-180,"Delivered and paid."),
+    pj("fresnoair","Airport Parking Lot Lighting","fresno",reps[2],"Lost",-95,{owner:"abeltran"},[L("Cree Lighting","Roadway lighting","LED area light, 300W",140,520,590,6)],"",null,-80,"Lost on price.",{lostReason:"Lost on price to a direct-buy fixture"}),
+    pj("ndotsig","Carson St Signal Rebuild","ndot",reps[1],"Lost",-150,{owner:"cibsen"},[L("Valmont","Signal structures","Signal pole, 30 ft arm",8,10200,11100,12)],"",null,-130,"Rescoped.",{lostReason:"Project rescoped and rebid without poles"}),
+    pj("chicopark","Bidwell Park Pathway Lighting","chico",reps[0],"Lost",-60,{designer:"mbell"},[L("Ligman","Bollards / pathway","LED bollard, 3000K",36,1150,1320,8)],"",null,-45,"Lost at bid.",{lostReason:"Substituted with a competitor at bid"}),
+  ];
+  const SPEC_OF={sparks:"GBL basis of design",placer:"GBL approved equal",fresno:"GBL basis of design",stockton:"GBL basis of design",elkgrove:"Open spec",washoe:"Open spec",reno:"Open spec"};
+  projects.forEach(p=>{const k=p.id.slice(7);if(!p.spec&&SPEC_OF[k])p.spec=SPEC_OF[k];if(!isOpen(p)&&!p.closeDate){const n=daysUntil(p.bidDate);p.closeDate=addDays(Math.min(-2,(n??-30)+20))}});
+  const U=(n,proj,rep,text,daysAgo)=>({id:"demo-u-"+n,projectId:"demo-p-"+proj,rep,text,at:T(-daysAgo)-n*3.6e6,sample:true});
+  const updates=[
+    U(1,"sparks",reps[0],"Three distributors asked for pricing. Quoting tomorrow.",1),
+    U(2,"stockton",reps[2],"Proposal package ready. Meeting Owen next week.",2),
+    U(3,"fresno",reps[2],"90% plans due next month. Photometrics in progress.",3),
+    U(4,"ndot",reps[0],"Desert Line won. Waiting on the distributor PO.",4),
+    U(5,"saccounty",reps[0],"Ordered through Capital Valley. Ship date pending.",6),
+    U(6,"washoe",reps[1],"Parks director asked for a budget number.",9),
+    U(7,"reno",reps[0],"IT is exploring traffic and air-quality sensing.",11),
+    U(8,"sparks",reps[0],"Bid date confirmed. Priya kept GridShift in the spec.",8),
+    U(9,"elkgrove",reps[1],"Bids in two weeks. No distributor RFQs yet.",16),
+    U(10,"placer",reps[1],"Valmont named in the spec with approved-equal.",20),
+    U(11,"sr99",reps[1],"Caltrans kept our Valmont pole as basis of design.",2),
+    U(12,"davis",reps[2],"Plans name a competitor. Submittal drafted, not sent.",6),
+    U(13,"sacrt",reps[0],"Approved-equal accepted. Walkthrough next week.",5),
+    U(14,"sacpoles",reps[1],"Paul wants a concrete vs steel life-cycle comparison.",4),
+    U(15,"slt",reps[0],"Dark-sky rules drive the fixture choice.",3),
+    U(16,"rosevev",reps[0],"Marcus specified Amerlux as basis of design.",8),
+    U(17,"sparksind",reps[0],"Won. Ships in 8 weeks.",20),
+  ];
+  const won12=projects.filter(p=>p.stage==="Won").reduce((a,p)=>a+fin(p).profit,0);
+  return {settings:{...DEFAULT_SETTINGS,reps,ownerName:"Steve",annualGoal:Math.ceil(won12/0.8/50000)*50000},agencies,contacts,projects,updates};
+}
+async function loadDemo(){
+  const D=demoData();
+  if(S.mode==="local"){startLocal();toast("Demo data loaded");return}
+  toast("Loading demo data…");
+  const s=settings();const reps=[...new Set([...s.reps,...D.settings.reps])];
+  if(!await put("settings","main",{...s,reps}))return;
+  const all=[...D.agencies.map(x=>["agencies",x]),...D.contacts.map(x=>["contacts",x]),...D.projects.map(x=>["projects",x]),...D.updates.map(x=>["updates",x])];
+  for(let i=0;i<all.length;i+=6){const ok=await Promise.all(all.slice(i,i+6).map(([c,x])=>put(c,x.id,strip(x))));if(ok.includes(false))return}
+  toast("Demo data loaded");
+}
+async function clearDemo(){
+  const D=demoData();
+  if(S.mode==="local"){S.agencies={};S.contacts={};S.projects={};S.updates=[];S.settings={...settings(),reps:settings().reps.filter(r=>!D.settings.reps.includes(r))};render();toast("Demo data cleared");return}
+  toast("Clearing demo data…");
+  const all=[...Object.values(S.agencies).filter(x=>x.sample).map(x=>["agencies",x.id]),...Object.values(S.contacts).filter(x=>x.sample).map(x=>["contacts",x.id]),...P().filter(x=>x.sample).map(x=>["projects",x.id]),...S.updates.filter(x=>x.sample).map(x=>["updates",x.id])];
+  for(let i=0;i<all.length;i+=6){await Promise.all(all.slice(i,i+6).map(([c,id])=>del(c,id)))}
+  const s=settings();await put("settings","main",{...s,reps:s.reps.filter(r=>!D.settings.reps.includes(r))});
+  toast("Demo data cleared");
+}
+const hasDemo=()=>P().some(p=>p.sample)||Object.values(S.agencies).some(a=>a.sample);
+
+/* ---------- routing ---------- */
+const ROUTES=[["dashboard","Dashboard"],["board","Board"],["projects","Projects"],["reports","Forecast"],["agencies","Agencies"],["contacts","Contacts"],["setup","Settings"]];
+let CUR=null;
+const route=()=>{const h=CUR??location.hash.slice(1);return ROUTES.some(r=>r[0]===h)?h:"dashboard"};
+function nav(id){CUR=id;try{if(location.hash!=="#"+id)history.replaceState(null,"","#"+id)}catch(e){}closeDrawer();render();window.scrollTo(0,0)}
+window.addEventListener("hashchange",()=>{CUR=location.hash.slice(1)||null;render();window.scrollTo(0,0)});
+document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute("href").slice(1);if(!ROUTES.some(r=>r[0]===id))return;e.preventDefault();nav(id)},true);
+let rq=0;function schedule(){if(rq)return;rq=requestAnimationFrame(()=>{rq=0;render()})}
+
+/* ---------- shell ---------- */
+function renderTop(){
+  const cur=route();
+  $("#tabs").innerHTML=ROUTES.map(([id,l])=>`<a href="#${id}" ${id===cur?'aria-current="page"':""}>${l}</a>`).join("");
+  const reps=repsAll();
+  const modeLbl=S.demo?"Sample data":S.mode==="live"?"Live · shared":S.mode==="local"?"Sample data":"Connecting";
+  $("#viewas").innerHTML=`<label for="viewas-sel">Viewing as</label><select id="viewas-sel"><option value="">Everyone (management)</option>${reps.map(r=>`<option ${r===S.viewAs?"selected":""}>${esc(r)}</option>`).join("")}</select><span class="mode ${S.demo?"local":S.mode}">${modeLbl}</span>`;
+}
+function banners(){
+  const out=[];
+  if(S.mode==="loading"||(S.mode==="live"&&!S.ready&&!S.err))out.push(S.slow?`<div class="banner warn">The shared data can't be reached yet. Check your connection; this page keeps trying.</div>`:`<div class="banner"><span><span class="spin"></span> Loading shared data…</span></div>`);
+  if(S.err)out.push(`<div class="banner bad">The shared data stopped updating${S.err==="revoked"?" because your access changed":""}. Reload the page to reconnect.</div>`);
+  if(S.mode==="local")out.push(`<div class="banner warn"><span>Sample data for demonstration only. These are not GBL's real projects or numbers, and nothing you change is saved.</span></div>`);
+  if(S.mode==="live"&&!S.canWrite)out.push(`<div class="banner">You have view-only access. Ask the CRM owner for Contributor access to add or update projects.</div>`);
+  if(S.demo)out.push(`<div class="banner"><span>You're looking at sample projects so you can see how it works. Click anything and change anything; nothing is saved.</span>${S.canWrite?`<button class="btn sm" id="go-real">Start with a clean CRM</button>`:""}</div>`);
+  if(S.mode==="live"&&S.ready&&!S.demo&&hasDemo())out.push(`<div class="banner"><span>Demo data is loaded (marked <span class="demo-tag">Demo</span>). Clear it in Settings before the team starts entering real projects.</span><a class="btn sm" href="#setup">Settings</a></div>`);
+  return out.join("");
+}
+function render(){
+  const a=document.activeElement,aid=a&&a.id&&$("#view").contains(a)?a.id:null,sel=aid&&typeof a.selectionStart==="number"?[a.selectionStart,a.selectionEnd]:null;
+  renderTop();
+  const r=route();
+  const empty=S.ready&&!P().length&&!Object.keys(S.agencies).length&&r!=="setup";
+  $("#view").innerHTML=banners()+(empty?vEmpty():VIEWS[r]())+`<p class="foot">Built for GBL Infrastructure Solutions · Brentwood, CA and Stateline, NV · by Bright Climb</p>`;
+  if(aid){const el=document.getElementById(aid);if(el){el.focus();if(sel&&el.setSelectionRange)try{el.setSelectionRange(sel[0],sel[1])}catch(e){}}}
+  if(DRAWER==="project"&&PD&&$("#pj-activity"))$("#pj-activity").innerHTML=activityHtml(PD.id);
+}
+function head(eyebrow,title,desc,actions){return `<div class="head"><div><div class="eyebrow">${eyebrow}</div><h1>${title}</h1>${desc?`<p>${desc}</p>`:""}</div>${actions?`<div class="btns">${actions}</div>`:""}</div>`}
+const stageChip=s=>`<span class="chip ${STAGE_CHIP[s]||""}">${esc(STAGE_LBL[s]||s)}</span>`;
+const demoTag=x=>x&&x.sample&&S.mode==="live"&&!S.demo?`<span class="demo-tag">Demo</span>`:"";
+
+function vEmpty(){
+  if(!S.ready)return "";
+  return `<section class="panel"><div class="empty"><h2>No projects yet</h2><p style="margin:0;max-width:52ch">Projects, leads, agencies and contacts will appear here for the whole team. Start with an agency or a new lead${S.canWrite?", or load demo data to see how it works":""}.</p>
+  ${S.canWrite?`<div class="btns" style="justify-content:center"><button class="btn primary" data-new-project>Add a new lead</button><button class="btn" data-new-agency>Add an agency</button><button class="btn" id="demo-load">Load demo data</button></div>`:""}</div></section>`;
+}
+
+/* ---------- dashboard ---------- */
+function attention(scope){
+  const out=[];
+  scope.filter(isOpen).forEach(p=>{
+    const nb=daysUntil(p.bidDate),nn=daysUntil(p.nextDate);
+    if(["Spec'd","Bidding"].includes(p.stage)&&nb!=null&&nb>=0&&nb<=14&&!(p.contacts||{}).distributor)out.push({sev:0,p,t:"Bid soon, no distributor pricing it",s:`Bids ${relDays(nb)}. Call the bidding contractors.`});
+    if(p.spec==="Competitor spec'd"&&["Design","Spec'd","Bidding"].includes(p.stage))out.push({sev:0,p,t:"Spec'd against GBL",s:"Get an approved-equal submittal in before bid."});
+    if(nn!=null&&nn<0)out.push({sev:0,p,t:"Next step overdue",s:`${p.nextStep||"Next step"} was due ${fdate(p.nextDate)}.`});
+    if(Date.now()-(p.updatedAt||0)>14*DAY)out.push({sev:1,p,t:"No update in 14+ days",s:`Last update ${ago(p.updatedAt)}.`});
+    if(!p.nextStep)out.push({sev:1,p,t:"No next step",s:"Add the next action and a date."});
+    if(["Spec'd","Bidding","Awarded","Ordered"].includes(p.stage)&&(p.lines||[]).some(l=>!num(l.gblUnit)))out.push({sev:1,p,t:"Missing GBL price",s:"A product line has no price to the customer."});
+  });
+  return out.sort((a,b)=>a.sev-b.sev);
+}
+function vDashboard(){
+  const scope=P().filter(p=>!S.viewAs||p.rep===S.viewAs);
+  const open=scope.filter(isOpen);
+  const tot=open.reduce((t,p)=>{const f=fin(p);t.cust+=f.cust;t.over+=f.over;t.com+=f.com;t.profit+=f.profit;return t},{cust:0,over:0,com:0,profit:0});
+  const bids=open.filter(p=>{const n=daysUntil(p.bidDate);return n!=null&&n>=0&&n<=30});
+  const stale=open.filter(p=>Date.now()-(p.updatedAt||0)>14*DAY);
+  const leads=open.filter(p=>p.stage==="Lead");
+  const att=attention(scope);
+  const who=S.viewAs?esc(S.viewAs):"Team";
+  const stages=GROUPS.open.s.map(s=>{const ps=open.filter(p=>p.stage===s);return {s,n:ps.length,v:ps.reduce((a,p)=>a+fin(p).cust,0)}});
+  const max=Math.max(1,...stages.map(x=>x.v));
+  const pids=new Set(scope.map(p=>p.id));
+  const week=S.updates.filter(u=>Date.now()-(u.at||0)<=7*DAY&&S.projects[u.projectId]&&(!S.viewAs||pids.has(u.projectId)||u.rep===S.viewAs)).slice(0,25);
+  const reps=repsAll();
+  const repRows=[...reps,""].map(r=>{const ps=P().filter(p=>(p.rep||"")===r);const op=ps.filter(isOpen);if(!ps.length&&r==="")return null;const f=op.reduce((t,p)=>{const x=fin(p);t.c+=x.cust;t.p+=x.profit;return t},{c:0,p:0});const last=Math.max(0,...ps.map(p=>p.updatedAt||0));
+    return `<tr class="rowlink" data-rep="${esc(r)}" tabindex="0"><td><b>${r?esc(r):"Unassigned"}</b></td><td class="num">${op.filter(p=>p.stage==="Lead").length}</td><td class="num">${op.filter(p=>p.stage!=="Lead").length}</td><td class="num">${op.filter(p=>{const n=daysUntil(p.bidDate);return n!=null&&n>=0&&n<=30}).length}</td><td class="num">${kmoney(f.c)}</td><td class="num">${kmoney(f.p)}</td><td class="num">${(()=>{const n=op.filter(p=>Date.now()-(p.updatedAt||0)>14*DAY).length;return n?`<span class="chip warn">${n}</span>`:"0"})()}</td><td class="small muted">${last?ago(last):"—"}</td></tr>`}).filter(Boolean).join("");
+  return head(S.viewAs?"My numbers":"Management view",`${who} dashboard`,"Start here: read the summary below, then click any item under Needs attention to open it.",`${S.canWrite?`<button class="btn primary" data-new-project>New lead</button>`:""}`)+
+  briefing(scope)+`<div class="kpis">
+    <div class="kpi"><span class="l">Open projects</span><span class="v">${open.length}</span><span class="s">${leads.length} new lead${leads.length===1?"":"s"}</span></div>
+    <div class="kpi"><span class="l">Pipeline (GBL quotes)</span><span class="v">${kmoney(tot.cust)}</span><span class="s">${kmoney(open.reduce((a,p)=>a+wfin(p).cust,0))} weighted by stage</span></div>
+    <div class="kpi hot"><span class="l">Est. profit</span><span class="v">${kmoney(tot.profit)}</span><span class="s">${kmoney(tot.com)} commission + ${kmoney(tot.over)} overage</span></div>
+    <div class="kpi"><span class="l">Bids next 30 days</span><span class="v">${bids.length}</span><span class="s">${kmoney(bids.reduce((a,p)=>a+fin(p).cust,0))} in play</span></div>
+    <div class="kpi ${stale.length?"hot":""}"><span class="l">Gone quiet</span><span class="v">${stale.length}</span><span class="s">No update in 14+ days</span></div>
+  </div>
+  <div class="grid g-main">
+    <div class="grid" style="align-content:start">
+      <section class="panel"><div class="panel-h"><h2>Needs attention</h2><span class="sub">${att.length} item${att.length===1?"":"s"}</span></div>
+        <div class="att">${att.slice(0,6).map(a=>`<div class="att-i" data-open-project="${a.p.id}" tabindex="0" role="button"><span class="bar" style="background:${a.sev?"var(--warn)":"var(--bad)"}"></span><div style="min-width:0"><b>${esc(a.t)}: ${esc(a.p.name)}</b><span>${esc(a.s)} ${a.p.rep?"· "+esc(a.p.rep):""}</span></div>${stageChip(a.p.stage)}</div>`).join("")||`<div class="empty">Nothing needs attention right now.</div>`}</div>
+      </section>
+      ${S.viewAs?"":`<section class="panel"><div class="panel-h"><h2>By rep</h2><span class="sub">Click a rep to see their projects</span></div><div class="tbl"><table><thead><tr><th>Rep</th><th class="num">Leads</th><th class="num">Current</th><th class="num">Bids 30d</th><th class="num">Pipeline</th><th class="num">Est. profit</th><th class="num">Quiet</th><th>Last update</th></tr></thead><tbody>${repRows||`<tr><td colspan="8" class="muted small">Add your reps in Settings.</td></tr>`}</tbody></table></div></section>`}
+    </div>
+    <div class="grid" style="align-content:start">
+      <section class="panel"><div class="panel-h"><h2>Bid calendar</h2><span class="sub">Next 30 days</span></div><div class="att">${bids.slice().sort((a,b)=>daysUntil(a.bidDate)-daysUntil(b.bidDate)).map(p=>{const n=daysUntil(p.bidDate),c=p.contacts||{};return `<div class="att-i" data-open-project="${p.id}" tabindex="0" role="button"><span class="bar" style="background:${n<=7?"var(--accent)":"var(--line)"}"></span><div style="min-width:0"><b>${fdate(p.bidDate)} · ${esc(p.name)}</b><span>${esc(p.rep||"Unassigned")} · ${kmoney(fin(p).cust)} · ${c.distributor?"Pricing via "+esc(contactName(c.distributor)):"No distributor pricing yet"}</span></div><span class="chip ${n<=7?"acc":""}">${relDays(n)}</span></div>`}).join("")||`<div class="empty">No bids in the next 30 days.</div>`}</div></section>
+      <section class="panel"><div class="panel-h"><h2>Pipeline by stage</h2><span class="sub">GBL quote value</span></div>
+        <div class="pb bars">${stages.map(x=>`<div class="bar-row"><span>${esc(STAGE_LBL[x.s])} <span class="muted">(${x.n})</span></span><div class="bar-track"><div class="bar-fill" style="width:${(x.v/max*100).toFixed(1)}%"></div></div><span class="num">${x.v?kmoney(x.v):"—"}</span></div>`).join("")}</div>
+      </section>
+      <section class="panel"><div class="panel-h"><h2>This week's updates</h2><span class="sub">${week.length}</span></div>
+        <div class="feed">${week.map(u=>{const p=S.projects[u.projectId];return `<div class="feed-i" data-open-project="${p.id}" tabindex="0" role="button"><span class="meta"><b style="color:var(--fg)">${esc(u.rep||"Someone")}</b> on ${esc(p.name)} · ${ago(u.at)}</span><span>${esc(u.text)}</span></div>`}).join("")||`<div class="empty">No updates in the last 7 days.</div>`}</div>
+      </section>
+    </div>
+  </div>`;
+}
+
+/* ---------- projects ---------- */
+function filteredProjects(){
+  const f=S.f,rep=f.rep===null?S.viewAs:f.rep,q=f.q.trim().toLowerCase();
+  let ps=P().filter(p=>GROUPS[f.group].s.includes(p.stage));
+  if(rep)ps=ps.filter(p=>(p.rep||"")===rep);
+  if(f.agency)ps=ps.filter(p=>p.agencyId===f.agency);
+  if(f.mfr)ps=ps.filter(p=>(p.lines||[]).some(l=>l.mfr===f.mfr));
+  if(q)ps=ps.filter(p=>[p.name,agencyName(p.agencyId),p.rep,p.nextStep,p.lastUpdate,...(p.lines||[]).flatMap(l=>[l.mfr,l.productType,l.desc]),...Object.values(p.contacts||{}).map(contactName)].join(" ").toLowerCase().includes(q));
+  const key={bid:p=>{const n=daysUntil(p.bidDate);return n==null?1e9:(n<0?5e8-n:n)},profit:p=>-fin(p).profit,updated:p=>-(p.updatedAt||0),stage:p=>STAGES.indexOf(p.stage)*1e6+(daysUntil(p.bidDate)??9e5),name:p=>0}[f.sort];
+  ps.sort((a,b)=>f.sort==="name"?String(a.name).localeCompare(b.name):key(a)-key(b));
+  return ps;
+}
+function vProjects(){
+  const f=S.f,rep=f.rep===null?S.viewAs:f.rep,ps=filteredProjects(),s=settings();
+  const T=ps.reduce((t,p)=>{const x=fin(p);t.m+=x.mfr;t.c+=x.cust;t.o+=x.over;t.k+=x.com;t.p+=x.profit;return t},{m:0,c:0,o:0,k:0,p:0});
+  const ags=Object.values(S.agencies).sort(byName);
+  return head("Leads to closeout","Projects & leads","Every lead and project with its contacts, manufacturers, pricing, lead times and profit. Click a row to open it.",`${DL?`<button class="btn" id="csv">Export CSV</button>`:""}${S.canWrite?`<button class="btn primary" data-new-project>New lead</button>`:""}`)+
+  `<div class="seg" role="group" aria-label="Stage">${Object.entries(GROUPS).map(([k,g])=>`<button data-group="${k}" aria-pressed="${k===f.group}">${g.l} <span class="muted">${P().filter(p=>g.s.includes(p.stage)&&(!rep||(p.rep||"")===rep)).length}</span></button>`).join("")}</div>
+  <div class="filters">
+    <label class="f">Rep<select id="pf-rep"><option value="">All reps</option>${repsAll().map(r=>`<option ${r===rep?"selected":""}>${esc(r)}</option>`).join("")}</select></label>
+    <label class="f">Agency<select id="pf-agency"><option value="">All agencies</option>${ags.map(a=>`<option value="${a.id}" ${a.id===f.agency?"selected":""}>${esc(a.name)}</option>`).join("")}</select></label>
+    <label class="f">Manufacturer<select id="pf-mfr"><option value="">All manufacturers</option>${s.manufacturers.map(m=>`<option ${m===f.mfr?"selected":""}>${esc(m)}</option>`).join("")}</select></label>
+    <label class="f">Sort by<select id="pf-sort">${[["bid","Bid date"],["profit","Est. profit"],["updated","Last updated"],["stage","Stage"],["name","Name"]].map(([v,l])=>`<option value="${v}" ${v===f.sort?"selected":""}>${l}</option>`).join("")}</select></label>
+    <label class="f" style="flex:1;min-width:200px">Search<input type="search" id="pf-q" value="${esc(f.q)}" placeholder="Project, agency, contact, product…"></label>
+  </div>
+  <section class="panel"><div class="tbl"><table class="ptbl">
+    <thead><tr><th>Project</th><th>Rep</th><th>Stage</th><th>Bid date</th><th>Manufacturers · products</th><th class="num">Mfr quote</th><th class="num">GBL quote</th><th class="num">Overage</th><th class="num">Commission</th><th class="num">Total profit</th><th class="num">Margin</th><th class="num">Lead</th><th>Latest update</th></tr></thead>
+    <tbody>${ps.map(p=>{const x=fin(p),nb=daysUntil(p.bidDate),ls=p.lines||[];return `<tr class="rowlink" data-open-project="${p.id}" tabindex="0">
+      <td style="min-width:200px"><b>${esc(p.name)}</b>${demoTag(p)}<div class="small muted">${esc(agencyName(p.agencyId)||"No agency")}</div><div class="small" style="color:${circleN(p)===4?"var(--ok)":"var(--warn)"};font-weight:600">Circle the sale: ${circleN(p)} of 4</div></td>
+      <td class="small">${esc(p.rep||"—")}</td><td>${stageChip(p.stage)}</td>
+      <td class="small" style="white-space:nowrap">${fdate(p.bidDate)}${nb!=null&&isOpen(p)?`<div class="muted">${relDays(nb)}</div>`:""}</td>
+      <td style="min-width:170px"><div class="chips">${[...new Set(ls.map(l=>l.mfr).filter(Boolean))].map(m=>`<span class="chip">${esc(m)}</span>`).join("")}</div><div class="small muted">${esc([...new Set(ls.map(l=>l.productType).filter(Boolean))].join(", "))}</div></td>
+      <td class="num">${money(x.mfr)}</td><td class="num">${money(x.cust)}</td><td class="num ${x.over<0?"neg":""}">${money(x.over)}</td><td class="num">${money(x.com)}</td><td class="num"><b>${money(x.profit)}</b></td><td class="num">${x.cust?pct(x.margin):"—"}</td><td class="num">${x.lead?x.lead+" wks":"—"}</td>
+      <td class="small"><div class="clip">${esc(p.lastUpdate||"—")}</div><div class="muted">${ago(p.updatedAt)}</div></td></tr>`}).join("")||`<tr><td colspan="13"><div class="empty">No projects match these filters.</div></td></tr>`}</tbody>
+    ${ps.length?`<tfoot><tr><td colspan="5">${ps.length} project${ps.length===1?"":"s"}</td><td class="num">${money(T.m)}</td><td class="num">${money(T.c)}</td><td class="num">${money(T.o)}</td><td class="num">${money(T.k)}</td><td class="num">${money(T.p)}</td><td class="num">${T.c?pct(T.o/T.c):"—"}</td><td colspan="2"></td></tr></tfoot>`:""}
+  </table></div></section>
+  <p class="small muted" style="margin:0">Overage = GBL quote minus manufacturer quote. Commission = ${num(s.commissionRate)}% of the manufacturer quote. Total profit = commission + overage.</p>`;
+}
+
+/* ---------- agencies ---------- */
+function vAgencies(){
+  const q=S.aq.trim().toLowerCase();
+  const ags=Object.values(S.agencies).filter(a=>!q||[a.name,a.kind,a.region].join(" ").toLowerCase().includes(q)).sort(byName);
+  return head("Who we sell to","Agencies","Cities, counties and DOTs, with their contacts and every project GBL is tracking for them.",S.canWrite?`<button class="btn primary" data-new-agency>Add agency</button>`:"")+
+  `<div class="filters"><label class="f" style="flex:1;max-width:420px">Search<input type="search" id="ag-q" value="${esc(S.aq)}" placeholder="Agency, type or region…"></label></div>
+  <section class="panel"><div class="tbl"><table><thead><tr><th>Agency</th><th>Type</th><th>Region</th><th class="num">Contacts</th><th class="num">Open projects</th><th class="num">Open pipeline</th><th class="num">Est. profit</th><th>Latest activity</th></tr></thead><tbody>
+  ${ags.map(a=>{const cs=Object.values(S.contacts).filter(c=>c.agencyId===a.id),ps=P().filter(p=>p.agencyId===a.id),op=ps.filter(isOpen),f=op.reduce((t,p)=>{const x=fin(p);t.c+=x.cust;t.p+=x.profit;return t},{c:0,p:0}),last=Math.max(0,...ps.map(p=>p.updatedAt||0));
+    return `<tr class="rowlink" data-open-agency="${a.id}" tabindex="0"><td><b>${esc(a.name)}</b>${demoTag(a)}</td><td class="small">${esc(a.kind||"—")}</td><td class="small">${esc(a.region||"—")}</td><td class="num">${cs.length}</td><td class="num">${op.length}</td><td class="num">${kmoney(f.c)}</td><td class="num">${kmoney(f.p)}</td><td class="small muted">${last?ago(last):"—"}</td></tr>`}).join("")||`<tr><td colspan="8"><div class="empty">No agencies${q?" match that search":" yet"}.</div></td></tr>`}
+  </tbody></table></div></section>`;
+}
+
+/* ---------- contacts ---------- */
+function vContacts(){
+  const cf=S.cf,q=cf.q.trim().toLowerCase();
+  let cs=Object.values(S.contacts);
+  if(cf.role)cs=cs.filter(c=>c.role===cf.role);
+  if(cf.agency)cs=cs.filter(c=>c.agencyId===cf.agency);
+  if(q)cs=cs.filter(c=>[c.name,c.title,c.org,c.email,c.phone,agencyName(c.agencyId)].join(" ").toLowerCase().includes(q));
+  cs.sort(byName);
+  const linked=id=>P().filter(p=>Object.values(p.contacts||{}).includes(id));
+  return head("Everyone on every project","Contacts","Agency staff, designers and engineers, contractors, distributors and manufacturer reps, all in one shared list.",S.canWrite?`<button class="btn primary" data-new-contact>Add contact</button>`:"")+
+  `<div class="filters">
+    <label class="f">Role<select id="cf-role"><option value="">All roles</option>${CONTACT_ROLES.map(r=>`<option ${r===cf.role?"selected":""}>${r}</option>`).join("")}</select></label>
+    <label class="f">Agency<select id="cf-agency"><option value="">All agencies</option>${Object.values(S.agencies).sort(byName).map(a=>`<option value="${a.id}" ${a.id===cf.agency?"selected":""}>${esc(a.name)}</option>`).join("")}</select></label>
+    <label class="f" style="flex:1;min-width:200px">Search<input type="search" id="cf-q" value="${esc(cf.q)}" placeholder="Name, company, email…"></label>
+  </div>
+  <section class="panel"><div class="tbl"><table><thead><tr><th>Name</th><th>Role</th><th>Organization</th><th>Email</th><th>Phone</th><th class="num">Projects</th><th>Last touch</th></tr></thead><tbody>
+  ${cs.map(c=>{const n=linked(c.id).length,lt=daysUntil(c.lastTouch);return `<tr class="rowlink" data-open-contact="${c.id}" tabindex="0"><td><b>${esc(c.name)}</b>${demoTag(c)}<div class="small muted">${esc(c.title||"")}</div></td><td><span class="chip">${esc(c.role||"—")}</span></td><td class="small">${esc(c.org||agencyName(c.agencyId)||"—")}${c.agencyId&&c.org!==agencyName(c.agencyId)?`<div class="muted">${esc(agencyName(c.agencyId))}</div>`:""}</td><td class="small">${esc(c.email||"—")}</td><td class="small" style="white-space:nowrap">${esc(c.phone||"—")}</td><td class="num">${n}</td><td class="small">${c.lastTouch?`${fdate(c.lastTouch)}${lt!=null&&lt<-45?` <span class="chip warn">${-lt}d</span>`:""}`:"—"}</td></tr>`}).join("")||`<tr><td colspan="7"><div class="empty">No contacts${q||cf.role||cf.agency?" match these filters":" yet"}.</div></td></tr>`}
+  </tbody></table></div></section>`;
+}
+
+/* ---------- settings ---------- */
+function vSettings(){
+  const s=settings(),ro=!S.canWrite||S.mode==="loading";
+  return head("Set up the CRM","Settings","Sales reps, manufacturer lines, product types and the commission rate the profit math uses. Changes apply to everyone.")+
+  `<div class="grid g2">
+   <section class="panel"><div class="panel-h"><h2>Team and lines</h2></div><div class="pb grid">
+    <label class="f">Sales reps (one per line)<textarea id="st-reps" rows="5" ${ro?"disabled":""}>${esc(s.reps.join("\n"))}</textarea></label>
+    <label class="f">Manufacturers GBL represents (one per line)<textarea id="st-mfrs" rows="8" ${ro?"disabled":""}>${esc(s.manufacturers.join("\n"))}</textarea></label>
+    <label class="f">Product types (one per line)<textarea id="st-types" rows="8" ${ro?"disabled":""}>${esc(s.productTypes.join("\n"))}</textarea></label>
+    <label class="f">Owner's first name (for the dashboard greeting)<input type="text" id="st-owner" value="${esc(s.ownerName||"")}" ${ro?"disabled":""}></label>
+    <label class="f" style="max-width:260px">12-month profit goal ($)<input type="number" id="st-goal" value="${num(s.annualGoal)||""}" min="0" step="10000" ${ro?"disabled":""}></label>
+    <label class="f" style="max-width:220px">Manufacturer commission (%)<input type="number" id="st-rate" value="${num(s.commissionRate)}" min="0" max="50" step="0.5" ${ro?"disabled":""}></label>
+    ${ro?"":`<div><button class="btn primary" id="st-save">Save settings</button></div>`}
+   </div></section>
+   <div class="grid" style="align-content:start">
+    <section class="panel"><div class="panel-h"><h2>Demo data</h2></div><div class="pb grid">
+     <p class="small" style="margin:0">Demo data fills the CRM with sample agencies, contacts and projects so you can show how it works. Every demo record is marked <span class="demo-tag">Demo</span>. Clear it before the team starts entering real work; real records are never touched.</p>
+     ${ro?"":S.demo?`<p class="small" style="margin:0"><b>You're viewing sample data right now.</b> The shared database is empty, so nothing you change here is saved.</p><div class="btns"><button class="btn primary" id="go-real">Start with a clean CRM</button></div>`:`<div class="btns"><button class="btn" id="demo-load">Load demo data</button><button class="btn danger" id="demo-clear" ${hasDemo()?"":"disabled"}>Clear demo data</button></div>`}
+    </div></section>
+    <section class="panel"><div class="panel-h"><h2>Sharing with the team</h2></div><div class="pb small grid">
+     <p style="margin:0">Everyone works in the same live data. Share this page from its Share menu: give reps and managers <b>Contributor</b> access so they can add and update projects. Viewers can read but not change anything.</p>
+     <p style="margin:0" class="muted">"Viewing as" in the top bar is a personal filter remembered in each person's browser. It doesn't restrict access.</p>
+    </div></section>
+   </div>
+  </div>`;
+}
+/* ---------- owner briefing ---------- */
+const wonProfit12=scope=>scope.filter(p=>p.stage==="Won"&&in12(p)).reduce((a,p)=>a+fin(p).profit,0);
+function briefing(scope){
+  const s=settings(),open=scope.filter(isOpen),hr=new Date().getHours();
+  const greet=hr<12?"Good morning":hr<17?"Good afternoon":"Good evening";
+  const name=S.viewAs?S.viewAs.split(" ")[0]:(s.ownerName||"");
+  const soon=open.filter(p=>{const n=daysUntil(p.bidDate);return ["Spec'd","Bidding"].includes(p.stage)&&n!=null&&n>=0&&n<=14}).sort((a,b)=>daysUntil(a.bidDate)-daysUntil(b.bidDate));
+  const unpriced=soon.filter(p=>!(p.contacts||{}).distributor);
+  const comp=open.filter(p=>p.spec==="Competitor spec'd");
+  const over=open.filter(p=>{const n=daysUntil(p.nextDate);return n!=null&&n<0});
+  const byRep={};over.forEach(p=>{const r=(p.rep||"Unassigned").split(" ")[0];byRep[r]=(byRep[r]||0)+1});
+  const q90=open.reduce((a,p)=>payDays(p)<=90?a+wfin(p).profit:a,0);
+  const items=[];
+  if(soon.length)items.push(`<b>${soon.length} bid${soon.length===1?"":"s"}</b> due in the next 14 days, worth <b>${kmoney(soon.reduce((a,p)=>a+fin(p).cust,0))}</b>. First up: ${esc(soon[0].name)}, ${relDays(daysUntil(soon[0].bidDate))}.`);
+  if(unpriced.length)items.push(`<span class="acc">${unpriced.length} of them ${unpriced.length===1?"has":"have"} no distributor pricing yet:</span> ${unpriced.map(p=>esc(p.name)).join(", ")}.`);
+  if(comp.length)items.push(`<span class="acc">${kmoney(comp.reduce((a,p)=>a+fin(p).cust,0))} is spec'd against GBL</span> on ${comp.map(p=>esc(p.name)).join(", ")}. An approved-equal submittal is the play.`);
+  if(over.length)items.push(`<b>${over.length} next step${over.length===1?" is":"s are"} overdue</b> (${Object.entries(byRep).map(([r,n])=>esc(r)+" "+n).join(", ")}).`);
+  items.push(`Expected profit landing in the next 90 days: <b>${kmoney(q90)}</b>, weighted by stage.`);
+  const won=wonProfit12(scope),goal=num(s.annualGoal),com12=scope.filter(p=>p.stage==="Won"&&in12(p)).reduce((a,p)=>a+fin(p).com,0);
+  return `<section class="brief"><div><h2>${greet}${name?", "+esc(name):""}.</h2><ul>${items.map(i=>`<li>${i}</li>`).join("")}</ul></div><div class="goal"><div class="small" style="opacity:.8">Profit won, last 12 months</div><div class="v">${kmoney(won)}</div>${goal&&!S.viewAs?`<div class="small" style="opacity:.8;margin-top:4px">${Math.round(won/goal*100)}% of the ${kmoney(goal)} goal</div><div class="track"><div class="fill" style="width:${Math.min(100,won/goal*100).toFixed(1)}%"></div></div>`:""}<div class="small" style="margin-top:8px;opacity:.8">${kmoney(com12)} of it is ${num(s.commissionRate)}% commission</div></div></section>`;
+}
+
+/* ---------- pipeline board ---------- */
+const CIRCLE=[["owner","Owner"],["designer","Engineer"],["contractor","Contractor"],["distributor","Distributor"]];
+const circleN=p=>CIRCLE.filter(([k])=>(p.contacts||{})[k]).length;
+function circleChips(p){const c=p.contacts||{},n=circleN(p);return `<div class="chips">${CIRCLE.map(([k,l])=>`<span class="chip ${c[k]?"ok":""}">${c[k]?"✓ ":""}${l}</span>`).join("")}<span class="chip ${n===4?"ok":n>=2?"warn":"bad"}">${n} of 4</span></div>`}
+const firstName=r=>r?r.split(" ")[0]:"Unassigned";
+function cardHtml(p){const x=fin(p),n=daysUntil(p.bidDate),nn=daysUntil(p.nextDate),c=p.contacts||{},flags=[];
+  if(isOpen(p)&&nn!=null&&nn<0)flags.push("Next step overdue");
+  if(isOpen(p)&&p.spec==="Competitor spec'd")flags.push("Spec'd against GBL");
+  if(["Spec'd","Bidding"].includes(p.stage)&&n!=null&&n>=0&&n<=14&&!c.distributor)flags.push("No distributor pricing");
+  return `<div class="card" draggable="${S.canWrite?"true":"false"}" data-open-project="${p.id}" data-drag="${p.id}" tabindex="0" role="button"><b>${esc(p.name)}</b><div class="row"><span>${esc(agencyName(p.agencyId)||"No agency")}</span><span>${esc(firstName(p.rep))}</span></div><div class="row"><span class="money">${kmoney(x.cust)}</span><span class="money" style="color:var(--ok)">${kmoney(x.profit)} profit</span></div><div class="row"><span>Circle the sale</span><span style="font-weight:600;color:${circleN(p)===4?"var(--ok)":"var(--warn)"}">${circleN(p)} of 4</span></div>${p.bidDate&&isOpen(p)?`<div class="row"><span>Bid ${fdate(p.bidDate)}</span><span>${relDays(n)}</span></div>`:""}${flags.map(f=>`<span class="flag">${f}</span>`).join("")}</div>`}
+function vBoard(){
+  const scope=P().filter(p=>!S.viewAs||p.rep===S.viewAs),cols=[...GROUPS.open.s,"Won"];
+  return head("Drag a card to move it","Pipeline board","Every open job by stage with its value, profit and bid date. Drag a card to the next stage and the change posts to the team's update feed.",S.canWrite?`<button class="btn primary" data-new-project>New lead</button>`:"")+
+  `<div class="board">${cols.map(st=>{let ps=scope.filter(p=>p.stage===st);if(st==="Won")ps=ps.filter(p=>(daysUntil(closedAt(p))??-999)>=-90);ps.sort((a,b)=>(daysUntil(a.bidDate)??9e5)-(daysUntil(b.bidDate)??9e5));const v=ps.reduce((a,p)=>a+fin(p).cust,0);
+    return `<div class="col" data-col="${esc(st)}"><div class="col-h">${esc(STAGE_LBL[st])}<span>${ps.length} · ${kmoney(v)}</span></div>${ps.map(cardHtml).join("")}${st==="Won"?`<div class="small muted" style="padding:2px 4px">Won in the last 90 days</div>`:""}</div>`}).join("")}</div>`;
+}
+async function moveStage(id,st){const p=S.projects[id];if(!p||p.stage===st)return;const now=Date.now(),who=S.viewAs||"Management",msg=`Stage changed from ${STAGE_LBL[p.stage]} to ${STAGE_LBL[st]}.`;const body={stage:st,updatedAt:now,lastUpdate:msg};if(st==="Won"||st==="Lost")body.closeDate=iso(new Date());if(!await patch("projects",id,body))return;await put("updates",newId("updates"),{projectId:id,text:msg,rep:who,at:now});toast(st==="Won"?`Won: ${p.name}. Nice work.`:`Moved to ${STAGE_LBL[st]}`)}
+
+/* ---------- forecast and lines ---------- */
+let LINE_REPORT=[];
+function vReports(){
+  const scope=P().filter(p=>!S.viewAs||p.rep===S.viewAs),s=settings(),open=scope.filter(isOpen);
+  const closed=scope.filter(p=>!isOpen(p)&&in12(p)),won=closed.filter(p=>p.stage==="Won"),lost=closed.filter(p=>p.stage==="Lost");
+  const wonV=won.reduce((a,p)=>a+fin(p).cust,0),lostV=lost.reduce((a,p)=>a+fin(p).cust,0),wonP=won.reduce((a,p)=>a+fin(p).profit,0);
+  const wp=open.reduce((a,p)=>a+wfin(p).profit,0),goal=num(s.annualGoal);
+  const now=new Date(),m0=now.getFullYear()*12+now.getMonth();
+  const months=[0,1,2,3,4,5].map(i=>({lbl:new Date(now.getFullYear(),now.getMonth()+i,1).toLocaleDateString("en-US",{month:"short"}),c:0,l:0}));
+  open.forEach(p=>{const d=new Date(Date.now()+payDays(p)*DAY),k=d.getFullYear()*12+d.getMonth()-m0;if(k>=0&&k<6){const w=wfin(p).profit;if(["Awarded","Ordered","Shipped"].includes(p.stage))months[k].c+=w;else months[k].l+=w}});
+  const fmax=Math.max(1,...months.map(m=>m.c+m.l)),f6=months.reduce((a,m)=>a+m.c+m.l,0);
+  const lines=s.manufacturers.map(m=>{const has=p=>(p.lines||[]).some(l=>l.mfr===m);
+    const sub=p=>(p.lines||[]).filter(l=>l.mfr===m).reduce((a,l)=>{const f=lineFin(l);a.m+=f.m;a.k+=f.com;return a},{m:0,k:0});
+    const op=open.filter(has),wn=won.filter(has),ls=lost.filter(has);
+    const om=op.reduce((a,p)=>a+sub(p).m,0),ow=op.reduce((a,p)=>a+sub(p).m*(PROB[p.stage]||0),0);
+    const wm=wn.reduce((a,p)=>a+sub(p).m,0),wk=wn.reduce((a,p)=>a+sub(p).k,0),lm=ls.reduce((a,p)=>a+sub(p).m,0);
+    return {m,n:op.length,spec:op.filter(p=>["GBL basis of design","GBL approved equal"].includes(p.spec)).length,om,ow,wm,wk,rate:wm+lm?wm/(wm+lm):null}}).filter(r=>r.n||r.wm||r.rate!==null).sort((a,b)=>b.om-a.om);
+  LINE_REPORT=lines;
+  const reasons={};lost.forEach(p=>{const r=p.lostReason||"No reason logged";reasons[r]=(reasons[r]||0)+fin(p).cust});
+  const rmax=Math.max(1,...Object.values(reasons));
+  const reps=repsAll().map(r=>{const w=won.filter(p=>p.rep===r),l=lost.filter(p=>p.rep===r),wv=w.reduce((a,p)=>a+fin(p).cust,0),lv=l.reduce((a,p)=>a+fin(p).cust,0);return {r,w:w.length,l:l.length,rate:wv+lv?wv/(wv+lv):null,profit:w.reduce((a,p)=>a+fin(p).profit,0),wp:open.filter(p=>p.rep===r).reduce((a,p)=>a+wfin(p).profit,0)}});
+  return head("Where the money lands","Forecast & lines","Expected profit by month, win rates, and how each manufacturer line is performing. Ready for line reviews and cash planning.",`<button class="btn" id="copy-lines">Copy line report</button>`)+
+  `<div class="kpis">
+    <div class="kpi hot"><span class="l">Expected profit, 6 months</span><span class="v">${kmoney(f6)}</span><span class="s">Weighted by stage</span></div>
+    <div class="kpi"><span class="l">Weighted pipeline profit</span><span class="v">${kmoney(wp)}</span><span class="s">All open projects</span></div>
+    <div class="kpi"><span class="l">Win rate, 12 months</span><span class="v">${wonV+lostV?pct(wonV/(wonV+lostV)):"—"}</span><span class="s">${won.length} won · ${lost.length} lost, by value</span></div>
+    <div class="kpi"><span class="l">Profit won, 12 months</span><span class="v">${kmoney(wonP)}</span><span class="s">${goal&&!S.viewAs?Math.round(wonP/goal*100)+"% of "+kmoney(goal)+" goal":"Commission + overage"}</span></div>
+    <div class="kpi"><span class="l">Avg margin on wins</span><span class="v">${wonV?pct(won.reduce((a,p)=>a+fin(p).over,0)/wonV):"—"}</span><span class="s">Overage on GBL quotes</span></div>
+  </div>
+  <div class="grid g-main">
+    <section class="panel"><div class="panel-h"><h2>Expected profit by month</h2><div class="legend"><span><i style="background:var(--accent)"></i>Committed</span><span><i style="background:var(--accent-soft);border:1px solid var(--accent)"></i>Likely, weighted</span></div></div>
+      <div class="pb"><div class="vbars">${months.map(m=>`<div class="vb"><span class="val">${m.c+m.l?kmoney(m.c+m.l):"—"}</span><div class="vstk" style="height:${((m.c+m.l)/fmax*78).toFixed(1)}%"><div class="s1" style="flex:${m.c.toFixed(0)} 1 0"></div><div class="s2" style="flex:${m.l.toFixed(0)} 1 0"></div></div><span class="lbl">${m.lbl}</span></div>`).join("")}</div>
+      <p class="small muted" style="margin:12px 0 0">Committed = awarded, ordered or shipped. Timing is estimated from each bid date, the longest product lead time and 30 days to get paid. Stage weights: ${Object.entries(PROB).filter(([k])=>!["Won","Lost"].includes(k)).map(([k,v])=>STAGE_LBL[k]+" "+Math.round(v*100)+"%").join(", ")}.</p></div></section>
+    <section class="panel"><div class="panel-h"><h2>Why we lose</h2><span class="sub">Last 12 months, by value</span></div><div class="pb bars">${Object.entries(reasons).sort((a,b)=>b[1]-a[1]).map(([r,v])=>`<div class="bar-row" style="grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 70px"><span class="small">${esc(r)}</span><div class="bar-track"><div class="bar-fill" style="width:${(v/rmax*100).toFixed(1)}%;background:var(--bad)"></div></div><span class="num">${kmoney(v)}</span></div>`).join("")||`<div class="empty">No losses logged in the last 12 months.</div>`}</div></section>
+  </div>
+  <section class="panel"><div class="panel-h"><h2>Manufacturer lines</h2><span class="sub">Click a line to see its projects</span></div><div class="tbl"><table><thead><tr><th>Line</th><th class="num">Open projects</th><th class="num">Spec'd with GBL</th><th class="num">Open at mfr $</th><th class="num">Weighted</th><th class="num">Won, 12 mo</th><th class="num">Commission, 12 mo</th><th class="num">Win rate</th></tr></thead><tbody>${lines.map(r=>`<tr class="rowlink" data-mfr="${esc(r.m)}" tabindex="0"><td><b>${esc(r.m)}</b></td><td class="num">${r.n}</td><td class="num">${r.spec}</td><td class="num">${kmoney(r.om)}</td><td class="num">${kmoney(r.ow)}</td><td class="num">${kmoney(r.wm)}</td><td class="num">${kmoney(r.wk)}</td><td class="num">${r.rate==null?"—":pct(r.rate)}</td></tr>`).join("")||`<tr><td colspan="8"><div class="empty">Add product lines to projects to see line performance.</div></td></tr>`}</tbody></table></div></section>
+  ${S.viewAs?"":`<section class="panel"><div class="panel-h"><h2>Reps</h2><span class="sub">Last 12 months</span></div><div class="tbl"><table><thead><tr><th>Rep</th><th class="num">Won</th><th class="num">Lost</th><th class="num">Win rate</th><th class="num">Profit won</th><th class="num">Weighted pipeline profit</th></tr></thead><tbody>${reps.map(r=>`<tr class="rowlink" data-rep="${esc(r.r)}" tabindex="0"><td><b>${esc(r.r)}</b></td><td class="num">${r.w}</td><td class="num">${r.l}</td><td class="num">${r.rate==null?"—":pct(r.rate)}</td><td class="num">${kmoney(r.profit)}</td><td class="num">${kmoney(r.wp)}</td></tr>`).join("")}</tbody></table></div></section>`}`;
+}
+function copyLines(){const d=new Date().toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"});
+  const txt=[`GBL Infrastructure Solutions: line report, ${d}`,"",...LINE_REPORT.map(r=>`${r.m}: ${r.n} open project${r.n===1?"":"s"} (${kmoney(r.om)} at manufacturer price, ${r.spec} spec'd with GBL). Won in the last 12 months: ${kmoney(r.wm)}. Commission: ${kmoney(r.wk)}.`)].join("\n");
+  try{navigator.clipboard.writeText(txt).then(()=>toast("Line report copied. Paste it into an email to the factory."),()=>toast("Copy isn't allowed here."))}catch(e){toast("Copy isn't allowed here.")}}
+const VIEWS={dashboard:vDashboard,board:vBoard,projects:vProjects,reports:vReports,agencies:vAgencies,contacts:vContacts,setup:vSettings};
+
+/* ---------- drawers ---------- */
+let DRAWER=null,PD=null,CD=null,AD=null;
+function openDrawer(kind,html,keepScroll){
+  const old=$(".drawer"),top=keepScroll&&old?old.scrollTop:0;
+  DRAWER=kind;
+  $("#layer").innerHTML=`<div class="scrim" data-close></div><aside class="drawer" role="dialog" aria-modal="true">${html}</aside>`;
+  const dr=$(".drawer");if(keepScroll)dr.scrollTop=top;else setTimeout(()=>dr.querySelector("input,select,textarea,button:not([data-close])")?.focus(),20);
+}
+function closeDrawer(){$("#layer").innerHTML="";DRAWER=null;PD=null;CD=null;AD=null}
+const opt=(v,l,cur)=>`<option value="${esc(v)}" ${String(v)===String(cur)?"selected":""}>${esc(l)}</option>`;
+
+/* project drawer */
+function openProject(id,preset){
+  const p=id?S.projects[id]:null;
+  const base=p?structuredClone(strip(p)):{name:"",agencyId:"",rep:S.viewAs||"",stage:"Lead",bidDate:"",contacts:{},lines:[],nextStep:"",nextDate:"",notes:"",...(preset||{})};
+  if(!base.contacts)base.contacts={};if(!Array.isArray(base.lines))base.lines=[];
+  PD={id:id||newId("projects"),isNew:!p,d:base,prevStage:p?p.stage:null,confirmDel:false,qc:null};
+  drawProject();
+}
+function activityHtml(pid){
+  const us=S.updates.filter(u=>u.projectId===pid);
+  return us.map(u=>`<div class="act-i"><div>${esc(u.text)}</div><div class="meta">${esc(u.rep||"Someone")} · ${new Date(u.at).toLocaleString("en-US",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}</div></div>`).join("")||`<p class="small muted" style="margin:0">No updates yet.</p>`;
+}
+function lineRow(l,i,s,ro){
+  const lf=lineFin(l),dis=ro?"disabled":"";
+  const mfrs=s.manufacturers.includes(l.mfr)||!l.mfr?s.manufacturers:[l.mfr,...s.manufacturers];
+  const types=s.productTypes.includes(l.productType)||!l.productType?s.productTypes:[l.productType,...s.productTypes];
+  return `<tr>
+   <td><select id="ln-${i}-mfr" data-ln="${i}:mfr" aria-label="Manufacturer" ${dis}><option value="">Manufacturer…</option>${mfrs.map(m=>opt(m,m,l.mfr)).join("")}</select></td>
+   <td><select id="ln-${i}-type" data-ln="${i}:productType" aria-label="Product type" ${dis}><option value="">Type…</option>${types.map(m=>opt(m,m,l.productType)).join("")}</select></td>
+   <td><input type="text" id="ln-${i}-desc" data-ln="${i}:desc" value="${esc(l.desc||"")}" placeholder="Description" aria-label="Description" style="min-width:150px" ${dis}></td>
+   <td><input class="w-qty" type="number" id="ln-${i}-qty" data-ln="${i}:qty" value="${esc(l.qty??"")}" min="0" aria-label="Quantity" ${dis}></td>
+   <td><input class="w-num" type="number" id="ln-${i}-mu" data-ln="${i}:mfrUnit" value="${esc(l.mfrUnit??"")}" min="0" step="0.01" aria-label="Manufacturer unit price" ${dis}></td>
+   <td><input class="w-num" type="number" id="ln-${i}-gu" data-ln="${i}:gblUnit" value="${esc(l.gblUnit??"")}" min="0" step="0.01" aria-label="GBL unit price" ${dis}></td>
+   <td><input class="w-lead" type="number" id="ln-${i}-lead" data-ln="${i}:leadWeeks" value="${esc(l.leadWeeks??"")}" min="0" aria-label="Lead time in weeks" ${dis}></td>
+   <td class="calc" id="ln-${i}-c">${money(lf.c)}</td><td class="calc" id="ln-${i}-o">${money(lf.over)}</td><td class="calc" id="ln-${i}-p">${money(lf.profit)}</td>
+   <td>${ro?"":`<button class="btn sm" data-ln-del="${i}" aria-label="Remove line">✕</button>`}</td></tr>`;
+}
+function totalsHtml(d){const x=fin(d);return `<div class="tot"><span class="l">Mfr quote to GBL</span><span class="v">${money(x.mfr)}</span></div><div class="tot"><span class="l">GBL quote to customer</span><span class="v">${money(x.cust)}</span></div><div class="tot"><span class="l">Overage</span><span class="v ${x.over<0?"neg":""}">${money(x.over)}</span></div><div class="tot"><span class="l">Commission (${num(settings().commissionRate)}%)</span><span class="v">${money(x.com)}</span></div><div class="tot big"><span class="l">Total profit</span><span class="v">${money(x.profit)}</span></div><div class="tot"><span class="l">Margin · longest lead</span><span class="v">${x.cust?pct(x.margin):"—"} · ${x.lead?x.lead+" wks":"—"}</span></div>`}
+function drawProject(keep){
+  const d=PD.d,s=settings(),ro=!S.canWrite,dis=ro?"disabled":"";
+  const ags=Object.values(S.agencies).sort(byName);
+  const reps=repsAll();if(d.rep&&!reps.includes(d.rep))reps.push(d.rep);
+  const roleSel=(k)=>{const want=ROLES[k];const cs=Object.values(S.contacts).filter(c=>c.role===want||c.id===d.contacts[k]).sort((a,b)=>(k==="owner"?((b.agencyId===d.agencyId)-(a.agencyId===d.agencyId)):0)||byName(a,b));
+    return `<div><label class="f">${ROLES[k]}<select id="pc-${k}" data-pc="${k}" ${dis}><option value="">Not set</option>${cs.map(c=>opt(c.id,c.name+(c.org?" · "+c.org:""),d.contacts[k])).join("")}</select></label>
+    ${ro?"":PD.qc===k?`<div class="qc"><input type="text" id="qc-name" placeholder="Name" aria-label="New contact name"><input type="text" id="qc-org" placeholder="Organization" aria-label="New contact organization" value="${k==="owner"?esc(agencyName(d.agencyId)):""}"><button class="btn sm primary" data-qc-save="${k}">Add</button></div>`:`<button class="btn sm" style="margin-top:6px" data-qc="${k}">+ New ${ROLES[k].split(" ")[0].toLowerCase()} contact</button>`}</div>`};
+  openDrawer("project",`
+   <div class="dh"><span class="eyebrow">${PD.isNew?"New project":"Project"}${demoTag(d)}</span><button class="btn sm" data-close>Close</button></div>
+   <h2>${esc(d.name||"Untitled project")}</h2>
+   <div class="sec"><h3 class="sec-t">Details</h3><div class="fg">
+     <label class="f" style="grid-column:1/-1">Project name<input type="text" id="pj-name" data-pf="name" value="${esc(d.name)}" placeholder="e.g. Main St Lighting Upgrade" ${dis}></label>
+     <label class="f">Agency / owner<select id="pj-agency" data-pf="agencyId" ${dis}><option value="">Select agency…</option>${ags.map(a=>opt(a.id,a.name,d.agencyId)).join("")}</select></label>
+     <label class="f">Rep<select id="pj-rep" data-pf="rep" ${dis}><option value="">Unassigned</option>${reps.map(r=>opt(r,r,d.rep)).join("")}</select></label>
+     <label class="f">Stage<select id="pj-stage" data-pf="stage" ${dis}>${STAGES.map(x=>opt(x,STAGE_LBL[x],d.stage)).join("")}</select></label>
+     <label class="f">Bid date<input type="date" id="pj-bid" data-pf="bidDate" value="${esc(d.bidDate||"")}" ${dis}></label>
+     <label class="f">Spec position<select id="pj-spec" data-pf="spec" ${dis}><option value="">Not known</option>${SPECS.map(x=>opt(x,x,d.spec)).join("")}</select></label>
+     <label class="f" style="grid-column:span 2">Next step<input type="text" id="pj-next" data-pf="nextStep" value="${esc(d.nextStep||"")}" placeholder="e.g. Send photometric layout to the designer" ${dis}></label>
+     <label class="f">Next step due<input type="date" id="pj-nextdate" data-pf="nextDate" value="${esc(d.nextDate||"")}" ${dis}></label>
+     ${d.stage==="Lost"?`<label class="f" style="grid-column:1/-1">Why was it lost?<input type="text" id="pj-lost" data-pf="lostReason" value="${esc(d.lostReason||"")}" placeholder="e.g. Substituted at bid, project cancelled" ${dis}></label>`:""}
+   </div></div>
+   <div class="sec"><div class="dh" style="flex-wrap:wrap"><h3 class="sec-t">Circle the sale</h3>${circleChips(d)}</div><p class="small muted" style="margin:0">Who GBL has reached on every side of this job. Green means a contact is set.</p><div class="roles">${Object.keys(ROLES).map(roleSel).join("")}</div></div>
+   <div class="sec"><div class="dh"><h3 class="sec-t">Products and pricing</h3>${ro?"":`<button class="btn sm" id="ln-add">+ Add product line</button>`}</div>
+     <div class="tbl"><table class="lines"><thead><tr><th>Manufacturer</th><th>Product type</th><th>Description</th><th>Qty</th><th>Mfr unit $</th><th>GBL unit $</th><th>Lead wks</th><th class="num">GBL ext.</th><th class="num">Overage</th><th class="num">Profit</th><th></th></tr></thead>
+     <tbody id="ln-body">${d.lines.map((l,i)=>lineRow(l,i,s,ro)).join("")||`<tr><td colspan="11" class="small muted">No products yet. Add the manufacturer lines being proposed.</td></tr>`}</tbody></table></div>
+     <div class="totals" id="pj-totals">${totalsHtml(d)}</div>
+     <p class="small muted" style="margin:0">Mfr unit = manufacturer's quoted price to GBL. GBL unit = GBL's quoted price to the customer. Profit = ${num(s.commissionRate)}% commission on the manufacturer quote + overage.</p>
+   </div>
+   <div class="sec"><h3 class="sec-t">Notes</h3><textarea id="pj-notes" data-pf="notes" rows="3" ${dis} placeholder="Background, spec details, competitor notes…">${esc(d.notes||"")}</textarea></div>
+   ${ro?"":`<div class="btns"><button class="btn primary" id="pj-save">${PD.isNew?"Create project":"Save changes"}</button>${PD.isNew?"":PD.confirmDel?`<button class="btn danger" id="pj-del-yes">Delete for everyone</button><button class="btn" id="pj-del-no">Keep it</button>`:`<button class="btn danger" id="pj-del">Delete project</button>`}</div>`}
+   ${PD.isNew?"":`<div class="sec"><h3 class="sec-t">Status updates</h3>${ro?"":`<label class="f">Post an update the team will see on the dashboard<textarea id="pj-upd" rows="2" placeholder="What changed? e.g. Designer accepted our layout; bid moved to March 12"></textarea></label><div><button class="btn" id="pj-post">Post update</button></div>`}<div class="act" id="pj-activity">${activityHtml(PD.id)}</div></div>`}
+  `,keep);
+}
+function refreshLines(i){const d=PD.d;if(i!=null&&d.lines[i]){const lf=lineFin(d.lines[i]);$("#ln-"+i+"-c").textContent=money(lf.c);$("#ln-"+i+"-o").textContent=money(lf.over);$("#ln-"+i+"-p").textContent=money(lf.profit)}$("#pj-totals").innerHTML=totalsHtml(d)}
+async function saveProject(){
+  const d=PD.d;if(!String(d.name||"").trim()){toast("Add a project name first");$("#pj-name")?.focus();return}
+  d.lines=d.lines.map(l=>({...l,qty:num(l.qty),mfrUnit:num(l.mfrUnit),gblUnit:num(l.gblUnit),leadWeeks:num(l.leadWeeks)}));
+  const now=Date.now(),who=S.viewAs||"Management";
+  const stageMsg=!PD.isNew&&PD.prevStage!==d.stage?`Stage changed from ${STAGE_LBL[PD.prevStage]||PD.prevStage} to ${STAGE_LBL[d.stage]}.`:null;
+  const body={...d,name:d.name.trim(),updatedAt:now,createdAt:d.createdAt||now};
+  if(PD.isNew)body.lastUpdate="Project created.";
+  if(stageMsg)body.lastUpdate=stageMsg;
+  if(stageMsg&&["Won","Lost"].includes(d.stage))body.closeDate=iso(new Date());
+  const id=PD.id,isNew=PD.isNew;
+  if(!await put("projects",id,body))return;
+  if(isNew)await put("updates",newId("updates"),{projectId:id,text:`Created as ${STAGE_LBL[d.stage]}.`,rep:who,at:now});
+  if(stageMsg)await put("updates",newId("updates"),{projectId:id,text:stageMsg,rep:who,at:now});
+  closeDrawer();toast(isNew?"Project created":"Saved");
+}
+async function postUpdate(){
+  const el=$("#pj-upd"),text=el.value.trim();if(!text){el.focus();return}
+  const now=Date.now();
+  if(!await put("updates",newId("updates"),{projectId:PD.id,text,rep:S.viewAs||"Management",at:now}))return;
+  await patch("projects",PD.id,{updatedAt:now,lastUpdate:text});
+  el.value="";toast("Update posted");
+  if($("#pj-activity"))$("#pj-activity").innerHTML=activityHtml(PD.id);
+}
+
+/* contact drawer */
+function openContact(id,preset){
+  const c=id?S.contacts[id]:null;
+  CD={id:id||newId("contacts"),isNew:!c,d:c?structuredClone(strip(c)):{name:"",title:"",org:"",role:"Agency / owner",agencyId:"",email:"",phone:"",notes:"",lastTouch:"",...(preset||{})},confirmDel:false};
+  drawContact();
+}
+function drawContact(keep){
+  const d=CD.d,ro=!S.canWrite,dis=ro?"disabled":"";
+  const ps=CD.isNew?[]:P().filter(p=>Object.entries(p.contacts||{}).some(([,v])=>v===CD.id));
+  openDrawer("contact",`
+   <div class="dh"><span class="eyebrow">${CD.isNew?"New contact":"Contact"}${demoTag(d)}</span><button class="btn sm" data-close>Close</button></div>
+   <h2>${esc(d.name||"New contact")}</h2>
+   <div class="sec"><div class="fg">
+    <label class="f">Name<input type="text" id="ct-name" data-cf="name" value="${esc(d.name)}" ${dis}></label>
+    <label class="f">Title<input type="text" id="ct-title" data-cf="title" value="${esc(d.title||"")}" ${dis}></label>
+    <label class="f">Role<select id="ct-role" data-cf="role" ${dis}>${CONTACT_ROLES.map(r=>opt(r,r,d.role)).join("")}</select></label>
+    <label class="f">Organization<input type="text" id="ct-org" data-cf="org" value="${esc(d.org||"")}" placeholder="Company or department" ${dis}></label>
+    <label class="f">Agency (if they work for one)<select id="ct-agency" data-cf="agencyId" ${dis}><option value="">None</option>${Object.values(S.agencies).sort(byName).map(a=>opt(a.id,a.name,d.agencyId)).join("")}</select></label>
+    <label class="f">Email<input type="email" id="ct-email" data-cf="email" value="${esc(d.email||"")}" ${dis}></label>
+    <label class="f">Phone<input type="tel" id="ct-phone" data-cf="phone" value="${esc(d.phone||"")}" ${dis}></label>
+    <label class="f">Last touch<input type="date" id="ct-touch" data-cf="lastTouch" value="${esc(d.lastTouch||"")}" ${dis}></label>
+    <label class="f" style="grid-column:1/-1">Notes<textarea id="ct-notes" data-cf="notes" rows="3" ${dis}>${esc(d.notes||"")}</textarea></label>
+   </div></div>
+   ${ro?"":`<div class="btns"><button class="btn primary" id="ct-save">${CD.isNew?"Add contact":"Save changes"}</button><button class="btn" id="ct-touchnow">Log a touch today</button>${CD.isNew?"":CD.confirmDel?`<button class="btn danger" id="ct-del-yes">Delete for everyone</button><button class="btn" id="ct-del-no">Keep</button>`:`<button class="btn danger" id="ct-del">Delete</button>`}</div>`}
+   ${CD.isNew?"":`<div class="sec"><h3 class="sec-t">Projects</h3>${ps.map(p=>`<div class="btns" style="justify-content:space-between"><button class="btn sm" data-open-project="${p.id}">${esc(p.name)}</button>${stageChip(p.stage)}</div>`).join("")||`<p class="small muted" style="margin:0">Not on any project yet.</p>`}</div>`}
+  `,keep);
+}
+async function saveContact(touch){
+  const d=CD.d;if(!String(d.name||"").trim()){toast("Add a name first");$("#ct-name")?.focus();return}
+  if(touch)d.lastTouch=iso(new Date());
+  const isNew=CD.isNew;
+  if(!await put("contacts",CD.id,{...d,name:d.name.trim(),createdAt:d.createdAt||Date.now()}))return;
+  if(touch&&!isNew){CD.isNew=false;drawContact(true);toast("Touch logged");return}
+  closeDrawer();toast(isNew?"Contact added":"Saved");
+}
+
+/* agency drawer */
+function openAgency(id){
+  const a=id?S.agencies[id]:null;
+  AD={id:id||newId("agencies"),isNew:!a,d:a?structuredClone(strip(a)):{name:"",kind:"City",region:"Northern CA",notes:""},confirmDel:false};
+  drawAgency();
+}
+function drawAgency(keep){
+  const d=AD.d,ro=!S.canWrite,dis=ro?"disabled":"";
+  const cs=Object.values(S.contacts).filter(c=>c.agencyId===AD.id).sort(byName);
+  const ps=P().filter(p=>p.agencyId===AD.id).sort((a,b)=>STAGES.indexOf(a.stage)-STAGES.indexOf(b.stage));
+  openDrawer("agency",`
+   <div class="dh"><span class="eyebrow">${AD.isNew?"New agency":"Agency"}${demoTag(d)}</span><button class="btn sm" data-close>Close</button></div>
+   <h2>${esc(d.name||"New agency")}</h2>
+   <div class="sec"><div class="fg">
+    <label class="f" style="grid-column:1/-1">Name<input type="text" id="ag-name" data-af="name" value="${esc(d.name)}" placeholder="e.g. City of Lodi" ${dis}></label>
+    <label class="f">Type<select id="ag-kind" data-af="kind" ${dis}>${AGENCY_KINDS.map(k=>opt(k,k,d.kind)).join("")}</select></label>
+    <label class="f">Region<select id="ag-region" data-af="region" ${dis}>${REGIONS.map(k=>opt(k,k,d.region)).join("")}</select></label>
+    <label class="f" style="grid-column:1/-1">Notes<textarea id="ag-notes" data-af="notes" rows="3" ${dis}>${esc(d.notes||"")}</textarea></label>
+   </div></div>
+   ${ro?"":`<div class="btns"><button class="btn primary" id="ag-save">${AD.isNew?"Add agency":"Save changes"}</button>${AD.isNew?"":AD.confirmDel?`<button class="btn danger" id="ag-del-yes">Delete for everyone</button><button class="btn" id="ag-del-no">Keep</button>`:`<button class="btn danger" id="ag-del">Delete</button>`}</div>`}
+   ${AD.isNew?"":`<div class="sec"><div class="dh"><h3 class="sec-t">Contacts</h3>${ro?"":`<button class="btn sm" data-new-contact="${AD.id}">+ Add contact</button>`}</div>${cs.map(c=>`<div class="btns" style="justify-content:space-between"><button class="btn sm" data-open-contact="${c.id}">${esc(c.name)}</button><span class="small muted">${esc(c.title||c.role)}</span></div>`).join("")||`<p class="small muted" style="margin:0">No contacts yet.</p>`}</div>
+   <div class="sec"><div class="dh"><h3 class="sec-t">Projects</h3>${ro?"":`<button class="btn sm" data-new-project="${AD.id}">+ New lead</button>`}</div>${ps.map(p=>`<div class="btns" style="justify-content:space-between"><button class="btn sm" data-open-project="${p.id}">${esc(p.name)}</button><span class="btns">${stageChip(p.stage)}<span class="mono">${kmoney(fin(p).cust)}</span></span></div>`).join("")||`<p class="small muted" style="margin:0">No projects yet.</p>`}</div>`}
+  `,keep);
+}
+
+/* ---------- CSV ---------- */
+async function exportCsv(){
+  const ps=filteredProjects();const q=v=>`"${String(v??"").replace(/"/g,'""')}"`;
+  const rows=[["Project","Agency","Rep","Stage","Bid date","Owner contact","Designer","Contractor","Distributor","Manufacturers","Product types","Mfr quote","GBL quote","Overage","Commission","Total profit","Margin %","Longest lead (wks)","Next step","Next step due","Latest update","Updated"]];
+  ps.forEach(p=>{const x=fin(p),c=p.contacts||{},ls=p.lines||[];rows.push([p.name,agencyName(p.agencyId),p.rep,STAGE_LBL[p.stage],p.bidDate,contactName(c.owner),contactName(c.designer),contactName(c.contractor),contactName(c.distributor),[...new Set(ls.map(l=>l.mfr))].join("; "),[...new Set(ls.map(l=>l.productType))].join("; "),x.mfr.toFixed(2),x.cust.toFixed(2),x.over.toFixed(2),x.com.toFixed(2),x.profit.toFixed(2),x.cust?(x.margin*100).toFixed(1):"",x.lead||"",p.nextStep,p.nextDate,p.lastUpdate,p.updatedAt?iso(new Date(p.updatedAt)):""])});
+  const csv=rows.map(r=>r.map(q).join(",")).join("\r\n");
+  try{await DL.save({filename:`GBL-projects-${iso(new Date())}.csv`,data:new Blob([csv],{type:"text/csv"})});toast("CSV saved")}catch(e){if(e&&e.code&&!["declined","cancelled"].includes(e.code))toast("The CSV couldn't be saved")}
+}
+
+/* ---------- events ---------- */
+document.addEventListener("click",async e=>{
+  const t=e.target.closest("button,[data-open-project],[data-open-agency],[data-open-contact],[data-rep],[data-mfr],[data-close]");if(!t)return;
+  if(t.hasAttribute("data-close")){closeDrawer();return}
+  if(t.dataset.openProject){openProject(t.dataset.openProject);return}
+  if(t.dataset.openAgency){openAgency(t.dataset.openAgency);return}
+  if(t.dataset.openContact){openContact(t.dataset.openContact);return}
+  if(t.dataset.rep!==undefined&&t.tagName==="TR"){S.f.rep=t.dataset.rep;S.f.group="open";nav("projects");return}
+  if(t.dataset.mfr!==undefined&&t.tagName==="TR"){S.f.mfr=t.dataset.mfr;S.f.group="all";S.f.rep=null;nav("projects");return}
+  if(t.id==="copy-lines"){copyLines();return}
+  if(t.id==="go-real"){LS.set("real",true);exitDemo();toast("Clean CRM ready. Add your first lead.");return}
+  if(t.hasAttribute("data-new-project")){openProject(null,t.dataset.newProject?{agencyId:t.dataset.newProject}:null);return}
+  if(t.hasAttribute("data-new-agency")){openAgency(null);return}
+  if(t.hasAttribute("data-new-contact")){openContact(null,t.dataset.newContact?{agencyId:t.dataset.newContact,org:agencyName(t.dataset.newContact),role:"Agency / owner"}:null);return}
+  if(t.dataset.group){S.f.group=t.dataset.group;render();return}
+  if(t.id==="csv"){exportCsv();return}
+  if(t.id==="demo-load"){t.disabled=true;await loadDemo();return}
+  if(t.id==="demo-clear"){t.disabled=true;await clearDemo();return}
+  if(t.id==="st-save"){const lines=id=>$("#"+id).value.split("\n").map(x=>x.trim()).filter(Boolean);
+    const ok=await put("settings","main",{...settings(),reps:[...new Set(lines("st-reps"))],manufacturers:[...new Set(lines("st-mfrs"))],productTypes:[...new Set(lines("st-types"))],commissionRate:Math.min(50,Math.max(0,num($("#st-rate").value))),ownerName:$("#st-owner").value.trim(),annualGoal:Math.max(0,num($("#st-goal").value))});if(ok)toast("Settings saved");return}
+  // project drawer
+  if(PD&&DRAWER==="project"){
+    if(t.id==="ln-add"){PD.d.lines.push({id:"l"+Date.now().toString(36),mfr:"",productType:"",desc:"",qty:1,mfrUnit:"",gblUnit:"",leadWeeks:""});drawProject(true);$("#ln-"+(PD.d.lines.length-1)+"-mfr")?.focus();return}
+    if(t.dataset.lnDel!==undefined){PD.d.lines.splice(+t.dataset.lnDel,1);drawProject(true);return}
+    if(t.dataset.qc){PD.qc=t.dataset.qc;drawProject(true);$("#qc-name")?.focus();return}
+    if(t.dataset.qcSave){const k=t.dataset.qcSave,name=$("#qc-name").value.trim();if(!name){$("#qc-name").focus();return}
+      const id=newId("contacts");const ok=await put("contacts",id,{name,title:"",org:$("#qc-org").value.trim(),role:ROLES[k],agencyId:k==="owner"?(PD.d.agencyId||""):"",email:"",phone:"",notes:"",lastTouch:iso(new Date()),createdAt:Date.now()});
+      if(!ok)return;if(S.mode==="live"&&!S.contacts[id])S.contacts[id]={id,name,org:$("#qc-org").value.trim(),role:ROLES[k]};PD.d.contacts[k]=id;PD.qc=null;drawProject(true);toast(`${name} added`);return}
+    if(t.id==="pj-save"){saveProject();return}
+    if(t.id==="pj-post"){postUpdate();return}
+    if(t.id==="pj-del"){PD.confirmDel=true;drawProject(true);return}
+    if(t.id==="pj-del-no"){PD.confirmDel=false;drawProject(true);return}
+    if(t.id==="pj-del-yes"){const id=PD.id;const ups=S.updates.filter(u=>u.projectId===id);if(await del("projects",id)){for(const u of ups)await del("updates",u.id);closeDrawer();toast("Project deleted")}return}
+  }
+  if(CD&&DRAWER==="contact"){
+    if(t.id==="ct-save"){saveContact(false);return}
+    if(t.id==="ct-touchnow"){saveContact(true);return}
+    if(t.id==="ct-del"){CD.confirmDel=true;drawContact(true);return}
+    if(t.id==="ct-del-no"){CD.confirmDel=false;drawContact(true);return}
+    if(t.id==="ct-del-yes"){if(await del("contacts",CD.id)){closeDrawer();toast("Contact deleted")}return}
+  }
+  if(AD&&DRAWER==="agency"){
+    if(t.id==="ag-save"){const d=AD.d;if(!String(d.name||"").trim()){toast("Add the agency name first");$("#ag-name")?.focus();return}const isNew=AD.isNew;if(await put("agencies",AD.id,{...d,name:d.name.trim(),createdAt:d.createdAt||Date.now()})){if(isNew){AD.isNew=false;toast("Agency added");drawAgency(true)}else{closeDrawer();toast("Saved")}}return}
+    if(t.id==="ag-del"){AD.confirmDel=true;drawAgency(true);return}
+    if(t.id==="ag-del-no"){AD.confirmDel=false;drawAgency(true);return}
+    if(t.id==="ag-del-yes"){if(await del("agencies",AD.id)){closeDrawer();toast("Agency deleted. Its projects and contacts are kept.")}return}
+  }
+});
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape"&&DRAWER){closeDrawer();return}
+  if(e.key==="Enter"&&e.target.matches("tr[tabindex],.att-i,.feed-i,.card")){e.preventDefault();e.target.click()}
+});
+function onField(e){
+  const t=e.target;
+  if(t.id==="viewas-sel"){S.viewAs=t.value;LS.set("viewAs",S.viewAs);S.f.rep=null;render();return}
+  if(t.dataset.pf&&PD){PD.d[t.dataset.pf]=t.value;if(t.dataset.pf==="name")$(".drawer h2").textContent=t.value||"Untitled project";if(t.dataset.pf==="stage"&&e.type==="change")drawProject(true);if(t.dataset.pf==="agencyId"&&e.type==="change")drawProject(true);return}
+  if(t.dataset.pc&&PD){PD.d.contacts[t.dataset.pc]=t.value;return}
+  if(t.dataset.ln&&PD){const [i,k]=t.dataset.ln.split(":");PD.d.lines[+i][k]=t.value;refreshLines(+i);return}
+  if(t.dataset.cf&&CD){CD.d[t.dataset.cf]=t.value;if(t.dataset.cf==="name")$(".drawer h2").textContent=t.value||"New contact";return}
+  if(t.dataset.af&&AD){AD.d[t.dataset.af]=t.value;if(t.dataset.af==="name")$(".drawer h2").textContent=t.value||"New agency";return}
+  if(e.type==="input"){
+    if(t.id==="pf-q"){S.f.q=t.value;render();return}
+    if(t.id==="cf-q"){S.cf.q=t.value;render();return}
+    if(t.id==="ag-q"){S.aq=t.value;render();return}
+  }
+  if(e.type==="change"){
+    if(t.id==="pf-rep"){S.f.rep=t.value;render();return}
+    if(t.id==="pf-agency"){S.f.agency=t.value;render();return}
+    if(t.id==="pf-mfr"){S.f.mfr=t.value;render();return}
+    if(t.id==="pf-sort"){S.f.sort=t.value;render();return}
+    if(t.id==="cf-role"){S.cf.role=t.value;render();return}
+    if(t.id==="cf-agency"){S.cf.agency=t.value;render();return}
+  }
+}
+document.addEventListener("input",onField);
+document.addEventListener("change",onField);
+let DRAG=null;
+document.addEventListener("dragstart",e=>{const c=e.target.closest&&e.target.closest("[data-drag]");if(!c)return;DRAG=c.dataset.drag;c.classList.add("dragging");try{e.dataTransfer.setData("text/plain",DRAG);e.dataTransfer.effectAllowed="move"}catch(x){}});
+document.addEventListener("dragend",()=>{DRAG=null;document.querySelectorAll(".dragging,.col.over").forEach(x=>x.classList.remove("dragging","over"))});
+document.addEventListener("dragover",e=>{const col=e.target.closest&&e.target.closest("[data-col]");if(!col||!DRAG)return;e.preventDefault();document.querySelectorAll(".col.over").forEach(x=>{if(x!==col)x.classList.remove("over")});col.classList.add("over")});
+document.addEventListener("drop",e=>{const col=e.target.closest&&e.target.closest("[data-col]");if(!col||!DRAG)return;e.preventDefault();const id=DRAG;DRAG=null;moveStage(id,col.dataset.col)});
+boot();
+})();
+</script>
+
+</body></html>
