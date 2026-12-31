@@ -56,7 +56,7 @@ dialog::backdrop{background:#000c}dialog h2{font-size:32px}dialog h3{margin-top:
 <header class="hero"><div class="in"><img class="logo" src="logo.png" width="400" height="281" alt="Bright Climb"><div class="two">
   <div class="t"><h1>Would you know if your business email stopped working?</h1>
     <p>Check your domain, email and website in about 15 minutes with our free one-page checklist for local business owners.</p>
-    <form class="signup" action="https://formsubmit.co/ajax/connect@brightclimb.com" method="post" novalidate>
+    <form class="signup" action="https://api.web3forms.com/submit" method="post" novalidate>
       <label for="e1">Your email address</label>
       <div class="row"><input id="e1" name="email" type="email" autocomplete="email" placeholder="you@company.com" aria-describedby="m1" required><button class="go">Get the free checklist</button></div>
       <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -78,7 +78,7 @@ dialog::backdrop{background:#000c}dialog h2{font-size:32px}dialog h3{margin-top:
   <details><summary>Will you ask for my passwords?</summary><p>No. You do every check in your own accounts.</p></details>
   <details><summary>Do I have to buy anything?</summary><p>No. The checklist is free, whether or not you ever work with us.</p></details></div></section>
 <section class="end pad"><div class="in two"><h2>Take 15 minutes and know for sure.</h2>
-  <form class="signup" action="https://formsubmit.co/ajax/connect@brightclimb.com" method="post" novalidate>
+  <form class="signup" action="https://api.web3forms.com/submit" method="post" novalidate>
       <label for="e2">Your email address</label>
       <div class="row"><input id="e2" name="email" type="email" autocomplete="email" placeholder="you@company.com" aria-describedby="m2" required><button class="go">Get the free checklist</button></div>
       <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -88,7 +88,7 @@ dialog::backdrop{background:#000c}dialog h2{font-size:32px}dialog h3{margin-top:
 <dialog id="thanks" aria-labelledby="th"><h2 id="th">Your checklist is ready.</h2><p>Open it now and save a copy. It's one page and takes about 15 minutes.</p><a class="go" href="checklist.pdf" target="_blank" rel="noopener">Open the checklist</a>
 <h3>Next, stop losing calls and quotes.</h3><p>The $19 toolkit gives you 20 messages to copy, plus Google and website checklists.</p><a class="go" href="/toolkit/">See the toolkit</a>
 <h3>Want help with it?</h3><p>Book a free 15-minute call and we'll go through it together.</p><a class="go alt" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ344arx7RCRjjzGbzS2DnT4zjM76Qb83NNNJv29j0b3edN4pdsKJmSbOYseVIELgYtDzJ1MqBIK" target="_blank" rel="noopener">Pick a time</a><form class="x0" method="dialog"><button>Close</button></form></dialog>
-<script src="form.js?v=3"></script>
+<script src="form.js?v=4"></script>
 <script>{
 const Q=['Is the contact email on your domain account verified?','Is that contact email on a different domain, like a Gmail address?','Is auto-renew on, with a card that hasn\'t expired?'],a=[null,null,null],q=document.getElementById('qs'),r=document.getElementById('res');
 Q.forEach((t,i)=>{const d=document.createElement('div');d.className='q';d.innerHTML=`<p id="q${i}">${t}</p><div role="group" aria-labelledby="q${i}"><button type="button">Yes</button><button type="button">Not sure</button></div>`;

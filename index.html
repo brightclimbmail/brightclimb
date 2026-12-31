@@ -497,10 +497,11 @@ body>footer img{height:96px;width:auto}
 
 <script>
 {
-  // ===== Edit these four lines, then you're live =====
+  // ===== Edit these lines, then you're live =====
   const CONFIG = {
     BOOKING_URL: "https://calendar.google.com/calendar/appointments/schedules/AcZssZ344arx7RCRjjzGbzS2DnT4zjM76Qb83NNNJv29j0b3edN4pdsKJmSbOYseVIELgYtDzJ1MqBIK",
-    FORM_ENDPOINT: "https://formsubmit.co/ajax/connect@brightclimb.com",
+    FORM_ENDPOINT: "https://api.web3forms.com/submit",
+    FORM_KEY: "53322744-2d34-462d-a399-147ca3cae29a",   // Web3Forms key, public by design. Delivers to the email below.
     EMAIL: "connect@brightclimb.com",
     PHONE: ""            // e.g. +1 860 555 0100
   };
@@ -550,8 +551,8 @@ body>footer img{height:96px;width:auto}
     if (CONFIG.FORM_ENDPOINT) {
       send.disabled = true; say("Sending...");
       try {
-        const r = await fetch(CONFIG.FORM_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify({ ...data, _subject: "Website inquiry from " + name, _template: "table" }) });
-        // FormSubmit can answer 200 with success "false", e.g. before the inbox is confirmed.
+        const r = await fetch(CONFIG.FORM_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify({ access_key: CONFIG.FORM_KEY, subject: "Website inquiry from " + name, from_name: "brightclimb.com", ...Object.fromEntries(Object.entries(data).filter(([, v]) => v)) }) });
+        // Trust only the service's "success" field, not the HTTP status.
         const reply = await r.json();
         if (!r.ok || String(reply.success) !== "true") throw new Error(reply.message || r.status);
         form.reset(); say("Thanks, " + name + ". We got your message and will be in touch within one business day.", "ok");

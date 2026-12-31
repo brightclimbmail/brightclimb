@@ -1,4 +1,4 @@
-/* Signup form. Emails each sign-up to connect@brightclimb.com through FormSubmit, only on the hosts listed in <body data-live="host1 host2">.
+/* Signup form. Emails each sign-up to connect@brightclimb.com through Web3Forms, only on the hosts listed in <body data-live="host1 host2">.
    Anywhere else it is a preview: nothing is sent, but the thank-you step still shows. */
 (() => {
   const live = (document.body.dataset.live || '').split(/\s+/).includes(location.hostname);
@@ -20,10 +20,11 @@
 
       const bot = form.elements.website.value;
       const data = {
+        access_key: '53322744-2d34-462d-a399-147ca3cae29a',   // public by design
+        subject: 'New checklist sign-up: ' + email,
+        from_name: 'brightclimb.com',
         email,
-        source: (q.get('utm_source') || 'direct').slice(0, 60),
-        _subject: 'New checklist sign-up: ' + email,
-        _template: 'table'
+        source: (q.get('utm_source') || 'direct').slice(0, 60)
       };
 
       btn.disabled = true; btn.textContent = 'Sending...';
@@ -33,7 +34,7 @@
             method: 'POST', body: JSON.stringify(data),
             headers: { 'Content-Type': 'application/json', Accept: 'application/json' }
           });
-          // FormSubmit can answer 200 with success "false", so trust only its "success" field.
+          // Trust only the service's "success" field, not the HTTP status.
           const j = await r.json().catch(() => ({}));
           if (!r.ok || String(j.success) !== 'true') throw new Error('signup');
         }
